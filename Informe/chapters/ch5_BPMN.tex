@@ -1,0 +1,227 @@
+\chapter{Diagrama de procesos de negocio}
+
+Este capítulo contiene los diagramas BPMN de los procesos identificados en el DFD de nivel 1.
+
+En todos los diagramas, la biblioteca se representa como un pool cuyos carriles corresponden a sus actores internos (jefatura de biblioteca, bibliotecología, Procesos Técnicos, mesón de atención, comité creativo y personal voluntario). Las entidades externas (donantes, proveedores, expertos disciplinares, comunidad universitaria y externa, instituciones receptoras, etc.) se modelan como pools separados y expandidos, que se comunican con la biblioteca mediante flujos de mensaje. El software Horizon y los registros auxiliares (planillas Excel y carpetas Drive) se representan como almacenes de datos.
+
+% ======================================================================
+\section{P1. Catalogación}
+
+El proceso de catalogación registra el ingreso de material a la biblioteca, ya sea por donación o por compra, lo cataloga en Horizon, lo procesa físicamente y lo entrega a circulación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{CATALOGACION.pdf}
+    \caption{Diagrama BPMN del proceso de catalogación.}
+    \label{fig:bpmn-catalogacion}
+\end{figure}
+
+\subsection{Participantes}
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} carriles Mesón de Atención, Bibliotecología y Procesos Técnicos.
+    \item \textbf{Pools externos:} Donante, Proveedor y Experto disciplinar.
+    \item \textbf{Almacenes:} Excel de registro y Horizon.
+\end{itemize}
+
+\subsection{Descripción del flujo}
+
+\paragraph{Ingreso por donación.} El proceso se inicia cuando el donante entrega la donación al Mesón de Atención. Si el donante dejó un contacto, se le envía un correo de agradecimiento; con esto termina su participación. A continuación, el mesón revisa el estado físico del libro. Si no está en buen estado, el proceso termina con el libro destinado a \textit{libros libres}.
+
+Si el libro está en buen estado, Bibliotecología consulta su relevancia al experto disciplinar, quien la evalúa y responde. La biblioteca espera mediante una compuerta basada en eventos. Si se cumple el plazo sin respuesta, el libro va a libros libres. Si llega la respuesta y el libro no es relevante, también va a libros libres; si es relevante, pasa al registro.
+
+\paragraph{Ingreso por compra.} Se inicia cuando el experto disciplinar necesita que la biblioteca compre bibliografía y envía una solicitud de cotización. Bibliotecología solicita la cotización al proveedor, quien la realiza y la envía. La biblioteca recibe la cotización y la entrega al experto, cuya participación termina al recibirla. Posteriormente, el proveedor entrega los libros. Al recibirlos, la biblioteca evalúa si el material es físico o digital: el material digital se registra creando su registro MARC y enlazando la URL en Horizon, con lo que el proceso termina con el enlace disponible; el material físico continúa al registro.
+
+\paragraph{Registro y procesamiento técnico.} El material físico, tanto donado como comprado, se registra en el Excel de registro, se cataloga en Horizon en formato MARC21 y se crean sus existencias definiendo la sede. Luego, Procesos Técnicos realiza la secuencia de procesamiento físico: plastificar, poner etiqueta, poner código de barras, timbrar el número de registro y colocar la cinta de seguridad. Finalmente, el libro se entrega a circulación y el proceso termina con el ítem disponible.
+
+\subsection*{Observaciones}
+\begin{itemize}
+    \item Existe un doble registro, en el Excel y en Horizon, sin relación entre ambos.
+    \item La falta de respuesta del experto se interpreta como rechazo, por lo que libros potencialmente útiles pueden terminar en libros libres.
+    \item Toda la comunicación con donantes, expertos y proveedores se realiza por correo, sin formatos estándar.
+    \item El procesamiento físico consta de cinco tareas manuales secuenciales antes de que el libro esté disponible.
+\end{itemize}
+
+% ======================================================================
+\section{P2. Circulación}
+
+El proceso de circulación agrupa los servicios de atención a usuarios: el registro de ingreso a la biblioteca, la consulta de disponibilidad en el mesón, el préstamo y la devolución de ítems con la gestión de multas, y la búsqueda de ítems en la página web.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{CIRCULACION.pdf}
+    \caption{Diagrama BPMN del proceso de circulación.}
+    \label{fig:bpmn-circulacion}
+\end{figure}
+
+\subsection{Participantes}
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} Ingreso, Disponibilidad, Préstamos y Devoluciones.
+    \item \textbf{Pool Comunidad universitaria / externa:} Ingreso, Consulta, Préstamo, Devoluciones y Usuario página web.
+    \item \textbf{Pool DSI:} Webmaster (responsable de la página web).
+    \item \textbf{Almacenes:} Horizon y Drive.
+\end{itemize}
+
+\subsection{Descripción del flujo}
+
+\paragraph{Ingreso.} El usuario entrega su RUT en el mesón al ingresar a la biblioteca. El personal busca al usuario en Horizon; si no está registrado, se utiliza el usuario invitado. Luego se presta una \textit{silla de estudio} y se devuelve de inmediato, de modo que el ingreso queda registrado en Horizon como una transacción.
+
+\paragraph{Consulta en mesón.} El usuario consulta un ítem en el mesón. La biblioteca consulta su disponibilidad en Horizon e informa la respuesta al usuario.
+
+\paragraph{Préstamo.} El usuario solicita el préstamo de un ítem. La biblioteca busca al usuario en Horizon: si no está registrado, se rechaza la solicitud; si lo está, se aprueba, se registra el préstamo en Horizon y se entrega el ítem. Del lado del usuario, según la respuesta recibida, el proceso termina con el rechazo o con la recepción del ítem.
+
+\paragraph{Devolución y multas.} El usuario entrega el ítem y la biblioteca registra la devolución en Horizon. Si la devolución está dentro del plazo, se confirma y el proceso termina. Si está fuera de plazo, se genera la multa y la sanción en Horizon y se imprime la boleta de multa, que se entrega al usuario. El usuario paga la deuda y entrega el comprobante; al recibirlo, la biblioteca elimina la multa de Horizon y confirma la devolución.
+
+\paragraph{Búsqueda en la página web.} El usuario busca un ítem en la página web, que consulta Horizon. Si no hay resultados, se muestra un aviso y el proceso termina. Si los hay, se muestra el resultado y se distingue si el ítem es físico o digital. Para un ítem físico, se muestra su disponibilidad. Para un ítem digital, se muestra un enlace; cuando el usuario accede a él, se determina si el libro es escaneado, en cuyo caso se le redirige al Drive, o electrónico, en cuyo caso se le redirige a la página del proveedor.
+
+\subsection{Observaciones}
+\begin{itemize}
+    \item El registro de ingreso se resuelve como un préstamo y devolución inmediata de una silla, lo que se vuelve lento cuando hay fila.
+    \item Los usuarios no registrados en Horizon pueden ingresar como invitados, pero no pueden solicitar préstamos.
+    \item El pago de la multa ocurre fuera de la biblioteca y depende de que el usuario regrese con el comprobante.
+    \item El acceso a libros escaneados se hace mediante el Drive, que no registra estadísticas de uso.
+\end{itemize}
+
+% ======================================================================
+\section{P3. Gestión de colecciones móviles}
+
+
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{COLECCIONES MOVILES.pdf}
+%     \caption{Diagrama BPMN del proceso de gestión de colecciones móviles.}
+%     \label{fig:bpmn-colecciones-moviles}
+% \end{figure}
+
+\subsection{Participantes}
+
+
+\subsection{Descripción del flujo}
+
+\subsection{Observaciones}
+
+
+% ======================================================================
+\section{P4. Inventario}
+
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{INVENTARIO.pdf}
+%     \caption{Diagrama BPMN del proceso de inventario.}
+%     \label{fig:bpmn-inventario}
+% \end{figure}
+
+\subsection{Participantes}
+
+
+\subsection{Descripción del flujo}
+
+
+\subsection{Observaciones}
+
+
+% ======================================================================
+\section{P5. Descarte}
+
+El proceso de descarte retira de la colección el material que ya no corresponde, según criterios reglamentados. Se hace una vez al año, con una meta de 1.000 copias, porque el espacio para la colección es limitado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{DESCARTE.pdf}
+    \caption{Diagrama BPMN del proceso de descarte.}
+    \label{fig:bpmn-descarte}
+\end{figure}
+
+\subsection*{Participantes}
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} Bibliotecología, Procesos técnicos y Jefa de biblioteca.
+    \item \textbf{Pools externos:} Jefe de carrera / experto disciplinar e Institución receptora.
+    \item \textbf{Almacenes:} Horizon y Drive.
+\end{itemize}
+
+\subsection{Descripción del flujo}
+El proceso se inicia con un evento temporal anual. Bibliotecología extrae el Excel de libros desde Horizon, lo filtra y ordena según el número de préstamos y la fecha del último préstamo, y elabora la propuesta técnica de descarte, que envía por correo al jefe de carrera o experto disciplinar. El experto revisa la propuesta y elabora su respuesta. Mientras no haya respuesta, la biblioteca vuelve a enviar la propuesta, ya que la respuesta es obligatoria para continuar.
+
+Al recibir la respuesta, se evalúa si el libro se descarta. Si no se descarta, el proceso termina. Si se descarta, Procesos técnicos prepara físicamente el libro y Bibliotecología lo cambia a estado de baja en Horizon.
+
+Luego, la jefa de biblioteca gestiona el lugar de destino con la institución receptora, que acepta la donación. Se entregan los libros junto con su listado; la institución los recibe y avisa que la entrega fue efectiva. Con ese acuse, la jefa de biblioteca elabora el acta de descarte, que se guarda en el Drive, y finalmente Bibliotecología elimina los libros de Horizon.
+
+\subsection{Observaciones}
+\begin{itemize}
+    \item La extracción, el filtrado y el ordenamiento de los libros se realizan de forma manual sobre un Excel.
+    \item El proceso depende de la respuesta del experto, lo que obliga a reenviar la propuesta hasta obtenerla.
+    \item Las respuestas de los expertos no tienen un formato estándar.
+    \item El acuse de recibo de la institución receptora es informal.
+\end{itemize}
+
+% ======================================================================
+\section{P6. Acreditación}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{ACREDITACION.pdf}
+%     \caption{Diagrama BPMN del proceso de acreditación.}
+%     \label{fig:bpmn-acreditacion}
+% \end{figure}
+
+\subsection{Participantes}
+
+
+\subsection{Descripción del flujo}
+
+
+\subsection*{Observaciones}
+
+
+% ======================================================================
+\section{P7. Servicios comunitarios}
+
+Este proceso consiste en organizar actividades abiertas a la comunidad, responder a las propuestas de actividades que llegan desde fuera y participar en las actividades que mandatan las autoridades universitarias.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{SERVICIOS COMUNITARIOS.pdf}
+    \caption{Diagrama BPMN del proceso de servicios comunitarios.}
+    \label{fig:bpmn-servicios-comunitarios}
+\end{figure}
+
+\subsection{Participantes}
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} Jefatura de biblioteca, Comité creativo y Personal voluntario.
+    \item \textbf{Pools externos:} Autoridades universitarias y Comunidad externa.
+\end{itemize}
+
+\subsection{Descripción del flujo}
+Una actividad puede originarse de tres formas.
+
+\paragraph{Actividades propias.} La jefatura de biblioteca planifica las actividades y genera una propuesta, que pasa al comité creativo para su evaluación. Si la propuesta no tiene visto bueno, el proceso termina. Si lo tiene, el personal voluntario organiza la actividad, la difunde y la ejecuta. La difusión llega a la comunidad externa, que lee la información de la actividad y decide si participa: si no participa, termina su flujo; si participa, asiste a la actividad cuando esta se ejecuta.
+
+\paragraph{Mandatos institucionales.} Cuando se acerca una actividad institucional, las autoridades universitarias envían un mandato a la jefatura de biblioteca. La biblioteca participa en la actividad institucional y su realización pasa al personal voluntario, que la organiza, difunde y ejecuta.
+
+\paragraph{Propuestas de la comunidad externa.} Un integrante de la comunidad externa con una idea de actividad envía su propuesta por correo a la jefatura de biblioteca, que decide si la aprueba. Si la aprueba, envía un correo de aprobación y la actividad pasa a ejecución por parte del personal voluntario; si la rechaza, envía un correo de rechazo y el proceso termina. En ambos casos, la comunidad externa recibe la respuesta y finaliza su participación.
+
+\subsection{Observaciones}
+\begin{itemize}
+    \item La planificación de actividades es informal y no queda documentada en ningún registro.
+    \item Las propuestas externas llegan por correo y sin formulario, y las decide la jefatura sin pasar por el comité creativo.
+    \item Las actividades dependen del trabajo voluntario del personal.
+    \item Tras la ejecución no existe evaluación ni retroalimentación formal de las actividades.
+\end{itemize}
+
+% ======================================================================
+\section{P8. Actualización de la base de datos de usuarios}
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{ACTUALIZACION USUARIOS.pdf}
+%     \caption{Diagrama BPMN del proceso de actualización de la base de datos de usuarios.}
+%     \label{fig:bpmn-actualizacion-usuarios}
+% \end{figure}
+
+\subsection{Participantes}
+
+
+\subsection{Descripción del flujo}
+
+\subsection{Observaciones}
