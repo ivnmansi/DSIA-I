@@ -1,6 +1,6 @@
 \chapter{Diagrama de procesos de negocio}
 
-Este capítulo contiene los diagramas BPMN de los procesos identificados en el DFD de nivel 1.
+Este capítulo contiene los diagramas BPMN de los procesos identificados en el DFD de nivel 1. Cada sección lleva el código del proceso correspondiente (\cod{P1} a \cod{P8}), y los participantes y almacenes se identifican con los mismos códigos del DFD (\cod{E1} a \cod{E10} y \cod{D1} a \cod{D7}).
 
 En todos los diagramas, la biblioteca se representa como un pool cuyos carriles corresponden a sus actores internos (jefatura de biblioteca, bibliotecología, Procesos Técnicos, mesón de atención, comité creativo y personal voluntario). Las entidades externas (donantes, proveedores, expertos disciplinares, comunidad universitaria y externa, instituciones receptoras, etc.) se modelan como pools separados y expandidos, que se comunican con la biblioteca mediante flujos de mensaje. El software Horizon y los registros auxiliares (planillas Excel y carpetas Drive) se representan como almacenes de datos.
 
@@ -19,8 +19,8 @@ El proceso de catalogación registra el ingreso de material a la biblioteca, ya 
 \subsection{Participantes}
 \begin{itemize}
     \item \textbf{Pool Biblioteca Central UMAG:} carriles Mesón de Atención, Bibliotecología y Procesos Técnicos.
-    \item \textbf{Pools externos:} Donante, Proveedor y Experto disciplinar.
-    \item \textbf{Almacenes:} Excel de registro y Horizon.
+    \item \textbf{Pools externos:} Donante (\cod{E3}), Proveedor (\cod{E6}) y Experto disciplinar (\cod{E1}).
+    \item \textbf{Almacenes:} Excel de registro e inventario (\cod{D4}) y Horizon (\cod{D1}).
 \end{itemize}
 
 \subsection{Descripción del flujo}
@@ -33,7 +33,7 @@ Si el libro está en buen estado, Bibliotecología consulta su relevancia al exp
 
 \paragraph{Registro y procesamiento técnico.} El material físico, tanto donado como comprado, se registra en el Excel de registro, se cataloga en Horizon en formato MARC21 y se crean sus existencias definiendo la sede. Luego, Procesos Técnicos realiza la secuencia de procesamiento físico: plastificar, poner etiqueta, poner código de barras, timbrar el número de registro y colocar la cinta de seguridad. Finalmente, el libro se entrega a circulación y el proceso termina con el ítem disponible.
 
-\subsection*{Observaciones}
+\subsection{Observaciones}
 \begin{itemize}
     \item Existe un doble registro, en el Excel y en Horizon, sin relación entre ambos.
     \item La falta de respuesta del experto se interpreta como rechazo, por lo que libros potencialmente útiles pueden terminar en libros libres.
@@ -56,9 +56,9 @@ El proceso de circulación agrupa los servicios de atención a usuarios: el regi
 \subsection{Participantes}
 \begin{itemize}
     \item \textbf{Pool Biblioteca Central UMAG:} Ingreso, Disponibilidad, Préstamos y Devoluciones.
-    \item \textbf{Pool Comunidad universitaria / externa:} Ingreso, Consulta, Préstamo, Devoluciones y Usuario página web.
-    \item \textbf{Pool DSI:} Webmaster (responsable de la página web).
-    \item \textbf{Almacenes:} Horizon y Drive.
+    \item \textbf{Pool Comunidad universitaria / externa (\cod{E2} y \cod{E8}):} Ingreso, Consulta, Préstamo, Devoluciones y Usuario página web.
+    \item \textbf{Pool DSI (\cod{E4}):} Webmaster (responsable de la página web).
+    \item \textbf{Almacenes:} Horizon (\cod{D1}, \cod{D2} y \cod{D3}) y Drive de libros digitalizados (\cod{D5}).
 \end{itemize}
 
 \subsection{Descripción del flujo}
@@ -84,8 +84,9 @@ El proceso de circulación agrupa los servicios de atención a usuarios: el regi
 % ======================================================================
 \section{P3. Gestión de colecciones móviles}
 
+El proceso administra el préstamo de libros a departamentos académicos por un año renovable, según un reglamento propio. Hoy existen colecciones móviles en Derecho, Auditoría, Técnico en Enfermería y Gaia Antártica.
 
-
+% TODO: falta exportar el diagrama COLECCIONES MOVILES.pdf a Fig/
 % \begin{figure}[H]
 %     \centering
 %     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{COLECCIONES MOVILES.pdf}
@@ -94,17 +95,32 @@ El proceso de circulación agrupa los servicios de atención a usuarios: el regi
 % \end{figure}
 
 \subsection{Participantes}
-
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} personal de la Biblioteca que gestiona el préstamo.
+    \item \textbf{Pool externo:} Departamento académico (\cod{E5}).
+    \item \textbf{Almacenes:} Horizon (\cod{D1}) y Documentos de colecciones móviles (\cod{D6}).
+\end{itemize}
 
 \subsection{Descripción del flujo}
+El proceso tiene dos inicios posibles. En el más común, el director del departamento envía un correo, sin formato definido, pidiendo una colección. En el otro, los libros llegan derivados desde el proceso de descarte (\cod{P5}), cuando un título que no se va a eliminar puede servirle a un departamento.
+
+La Biblioteca revisa en Horizon cuántas copias tiene cada título, porque el reglamento exige que al menos una se quede en la sala. Si la solicitud no se aprueba, se envía el rechazo al departamento y el proceso termina. Si se aprueba, la Biblioteca completa el formulario oficial del préstamo, cambia el estado de los ítems a ``prestado departamento'' en Horizon y recién entonces entrega los libros. El formulario y la lista de libros con su ubicación se guardan en los documentos de colecciones móviles. Mientras dura el préstamo, los usuarios pueden pedir esos libros en el mismo departamento.
+
+Cada año, un evento temporal dispara la renovación. La Biblioteca pide al departamento que renueve el documento y, si no hay respuesta, vuelve a insistir por correo o en persona hasta recibirlo. El documento de renovación se archiva junto con el formulario original. Si un libro se daña, la Biblioteca solicita su restitución y el departamento debe reponerlo; según el levantamiento, esto todavía no ha pasado.
 
 \subsection{Observaciones}
-
+\begin{itemize}
+    \item Las solicitudes llegan por correo y sin formato, y la Biblioteca debe traspasarlas al formulario oficial.
+    \item La renovación depende de que la Biblioteca insista, sin un plazo de respuesta definido para el departamento.
+    \item La lista de libros prestados se lleva fuera de Horizon, aunque Horizon ya registra el estado ``prestado departamento''.
+\end{itemize}
 
 % ======================================================================
 \section{P4. Inventario}
 
+El inventario verifica que los libros registrados existan físicamente y depura los que se perdieron. Se hace de forma periódica, idealmente una vez al año, y puede tomar cerca de tres meses.
 
+% TODO: falta exportar el diagrama INVENTARIO.pdf a Fig/
 % \begin{figure}[H]
 %     \centering
 %     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{INVENTARIO.pdf}
@@ -113,13 +129,27 @@ El proceso de circulación agrupa los servicios de atención a usuarios: el regi
 % \end{figure}
 
 \subsection{Participantes}
-
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} carriles Bibliotecología (supervisión) y Asistentes.
+    \item \textbf{Pool externo:} Contraloría (\cod{E7}).
+    \item \textbf{Almacenes:} Horizon (\cod{D1}), Excel de registro e inventario (\cod{D4}) y Documentos de colecciones móviles (\cod{D6}).
+\end{itemize}
 
 \subsection{Descripción del flujo}
+Como trabajo previo, las asistentes ordenan las estanterías según la clasificación todos los días, en horarios que ellas mismas definen. Esta tarea continua no forma parte del flujo, pero sin ella el inventario no funciona, porque Horizon no guarda la ubicación física de los libros.
 
+El proceso comienza con un evento temporal. La bibliotecóloga define el alcance según lugar, colección y tipo de ítem, porque no siempre se inventaría todo de una vez; solo entran los ítems en circulación. Los ítems seleccionados pasan de ``estante'' a ``inventario'' en Horizon. Las asistentes leen luego el código de barras de cada libro con el lector y cada ítem leído queda ``en tránsito''. Después se hace una segunda revisión para confirmar lo que realmente está.
+
+Para cada ítem no encontrado, la compuerta separa dos casos. Si lleva más de dos años sin aparecer, según el listado de perdidos de inventarios anteriores, se da de baja y se elimina de Horizon. Si no, queda como ``extraviado'' y se mantiene en el listado. Al cierre se guarda en el Excel el resultado del inventario y el listado actualizado de perdidos, y se elabora un informe o balance final de uso interno. La bibliotecóloga supervisa cada paso, sin autorizaciones formales entre ellos.
+
+Aparte del ciclo anual, la Contraloría puede pedir en cualquier momento el listado del inventario general. La Biblioteca lo prepara con los datos de Horizon y con la lista de colecciones móviles, para que incluya los libros prestados a departamentos, y lo envía.
 
 \subsection{Observaciones}
-
+\begin{itemize}
+    \item Es un trabajo físico extenso: se lee cada libro uno por uno durante varias semanas.
+    \item Horizon no registra la ubicación física, así que encontrar un libro mal guardado depende del orden de las estanterías.
+    \item El listado de perdidos se lleva en un Excel aparte, que hay que cruzar a mano con Horizon en cada inventario.
+\end{itemize}
 
 % ======================================================================
 \section{P5. Descarte}
@@ -133,11 +163,11 @@ El proceso de descarte retira de la colección el material que ya no corresponde
     \label{fig:bpmn-descarte}
 \end{figure}
 
-\subsection*{Participantes}
+\subsection{Participantes}
 \begin{itemize}
     \item \textbf{Pool Biblioteca Central UMAG:} Bibliotecología, Procesos técnicos y Jefa de biblioteca.
-    \item \textbf{Pools externos:} Jefe de carrera / experto disciplinar e Institución receptora.
-    \item \textbf{Almacenes:} Horizon y Drive.
+    \item \textbf{Pools externos:} Jefe de carrera / experto disciplinar (\cod{E1}) e Institución receptora (\cod{E10}).
+    \item \textbf{Almacenes:} Horizon (\cod{D1}) y Drive de actas de descarte (\cod{D7}).
 \end{itemize}
 
 \subsection{Descripción del flujo}
@@ -158,6 +188,9 @@ Luego, la jefa de biblioteca gestiona el lugar de destino con la institución re
 % ======================================================================
 \section{P6. Acreditación}
 
+Este proceso prepara los reportes estadísticos de uso de la Biblioteca que las carreras necesitan para acreditarse. Ocurre todos los años, con distintas carreras.
+
+% TODO: falta exportar el diagrama ACREDITACION.pdf a Fig/
 % \begin{figure}[H]
 %     \centering
 %     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{ACREDITACION.pdf}
@@ -166,13 +199,25 @@ Luego, la jefa de biblioteca gestiona el lugar de destino con la institución re
 % \end{figure}
 
 \subsection{Participantes}
-
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} personal que elabora el reporte.
+    \item \textbf{Pool externo:} Jefe de carrera (\cod{E1}).
+    \item \textbf{Almacenes:} Horizon (\cod{D1}, \cod{D2} y \cod{D3}).
+\end{itemize}
 
 \subsection{Descripción del flujo}
+El proceso parte con un evento de mensaje: el jefe de carrera envía por correo la solicitud del reporte. Lo más común es que mande el formato del reporte en blanco, para que la Biblioteca lo devuelva completo, junto con la bibliografía del programa académico. La solicitud puede llegar en cualquier momento del año.
 
+La Biblioteca extrae desde Horizon un Excel con los préstamos, el uso en sala y los títulos disponibles. Luego separa a mano la información de la carrera, de una de dos formas: cruzando los datos con los RUT de sus estudiantes, que están en Horizon gracias a la carga de la DSI (\cod{P8}), o filtrando por los títulos de la bibliografía. En ambos casos se consideran los últimos cinco años. Con esos datos se completa el reporte y se prepara un Excel con la información de la bibliografía. Ambos se envían al jefe de carrera, y con eso termina el proceso.
 
-\subsection*{Observaciones}
-
+\subsection{Observaciones}
+\begin{itemize}
+    \item El filtrado es manual y se hace ``al ojo'', por lo que el Excel puede traer errores o datos duplicados.
+    \item El reporte entregado no se guarda en ningún almacén, así que no queda un historial de lo que se informó a cada carrera.
+    \item El reporte no considera el uso de los libros digitalizados, porque el Drive no registra esa información.
+    \item El uso en sala sale del préstamo ficticio de una silla, que es opcional y no siempre se registra.
+    \item Según la propia Biblioteca, el proceso está en el nivel básico de los tres niveles de automatización que distingue acreditación.
+\end{itemize}
 
 % ======================================================================
 \section{P7. Servicios comunitarios}
@@ -189,7 +234,7 @@ Este proceso consiste en organizar actividades abiertas a la comunidad, responde
 \subsection{Participantes}
 \begin{itemize}
     \item \textbf{Pool Biblioteca Central UMAG:} Jefatura de biblioteca, Comité creativo y Personal voluntario.
-    \item \textbf{Pools externos:} Autoridades universitarias y Comunidad externa.
+    \item \textbf{Pools externos:} Autoridades universitarias (\cod{E9}) y Comunidad externa (\cod{E8}).
 \end{itemize}
 
 \subsection{Descripción del flujo}
@@ -212,6 +257,9 @@ Una actividad puede originarse de tres formas.
 % ======================================================================
 \section{P8. Actualización de la base de datos de usuarios}
 
+Este proceso mantiene al día los usuarios registrados en Horizon, que los demás procesos consultan para prestar, sancionar o separar estadísticas por carrera.
+
+% TODO: falta exportar el diagrama ACTUALIZACION USUARIOS.pdf a Fig/
 % \begin{figure}[H]
 %     \centering
 %     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{ACTUALIZACION USUARIOS.pdf}
@@ -220,8 +268,21 @@ Una actividad puede originarse de tres formas.
 % \end{figure}
 
 \subsection{Participantes}
-
+\begin{itemize}
+    \item \textbf{Pool Biblioteca Central UMAG:} personal de mesón o circulación.
+    \item \textbf{Pools externos:} DSI (\cod{E4}) y Jefe de carrera (\cod{E1}).
+    \item \textbf{Almacenes:} Usuarios y sanciones en Horizon (\cod{D3}).
+\end{itemize}
 
 \subsection{Descripción del flujo}
+Los usuarios entran a Horizon por dos vías. La principal es la carga masiva que hace la DSI desde el SDI, con los datos de estudiantes, académicos y funcionarios; cada usuario queda con su rol. La Biblioteca no interviene en esta carga.
+
+La segunda vía cubre a los funcionarios a honorarios, que no vienen en la carga de la DSI. El jefe de carrera envía un memo con el nombre y el RUT de cada persona, y el personal de la Biblioteca la registra a mano en Horizon con el rol que corresponde.
+
+Además, la Biblioteca puede pedir a la DSI listados de alumnos por carrera, que usa para identificar a los usuarios de cada una.
 
 \subsection{Observaciones}
+\begin{itemize}
+    \item Los funcionarios a honorarios dependen de que el jefe de carrera envíe el memo; mientras no llegue, solo pueden usar el perfil de invitado.
+    \item Si la carga se atrasa, los usuarios nuevos no pueden pedir préstamos y quedan fuera de las estadísticas por carrera.
+\end{itemize}

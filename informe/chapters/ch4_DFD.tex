@@ -2,6 +2,8 @@
 
 \section{DFD Nivel 0}
 
+El diagrama de nivel 0, o de contexto, muestra el sistema de gestión de la Biblioteca como un solo proceso y los flujos de información que intercambia con su entorno.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{DFD NIVEL 0.pdf}
@@ -26,7 +28,7 @@ El sistema de gestión de la Biblioteca Central UMAG intercambia información co
     \item[\textbf{E9.}] \textbf{Autoridades Universitarias.} Autoridades que comunican mandatos para la realización de actividades institucionales en las que participa la Biblioteca.
     \item[\textbf{E10.}] \textbf{Institución Receptora.} Institución que recibe libros descartados por la Biblioteca. El intercambio contempla el listado de los ejemplares y un acuse de recibo.
 \end{description}
-\subsubsection{E1. Jefe de carrera / Experto disciplinar}
+\subsubsection{E1. Jefe de carrera / Experto disciplinar}\label{cod:E1}
 Es la contraparte académica de la Biblioteca y se relaciona con ella en tres situaciones.
 
 La primera es la compra de bibliografía. Cuando la carrera necesita comprar títulos de su programa académico, el jefe de carrera solicita por correo electrónico apoyo para cotizarlos e indica la bibliografía de interés. La Biblioteca gestiona la cotización con el proveedor y se la envía por el mismo medio. La licitación posterior la tramita la carrera, fuera del sistema.
@@ -35,31 +37,31 @@ La segunda ocurre cuando la carrera está en acreditación: el jefe de carrera e
 
 La tercera es la evaluación de pertinencia bibliográfica. La Biblioteca consulta por correo electrónico al jefe de carrera o experto disciplinar sobre la relevancia de los libros recibidos en donación y le envía la propuesta técnica de descarte junto con el protocolo correspondiente. En el caso del descarte, su respuesta es necesaria para continuar con el proceso.
 
-\subsubsection{E2. Usuario}
+\subsubsection{E2. Usuario}\label{cod:E2}
 El usuario es la persona que utiliza los servicios de circulación de la Biblioteca. Solicita préstamos identificándose con su RUT, devuelve ítems, registra su ingreso a sala, consulta el catálogo y accede a los libros digitales mediante su credencial institucional. El sistema le entrega comprobantes de préstamo, confirmaciones de devolución, información de disponibilidad y enlaces a los recursos digitales. Cuando una devolución se realiza fuera de plazo, el usuario recibe la boleta de la multa; después de pagarla en Tesorería, presenta el comprobante de pago en la Biblioteca.
 
-\subsubsection{E3. Donante}
+\subsubsection{E3. Donante}\label{cod:E3}
 El donante es la persona u organización que ofrece libros a la Biblioteca. Entrega el libro junto con sus datos de contacto, lo que permite registrar la donación e iniciar su evaluación, que incluye la consulta de relevancia al jefe de carrera o experto disciplinar. Cuando el donante deja un contacto, la Biblioteca le envía un correo de agradecimiento; después de este intercambio, el donante no participa en el resto del proceso.
 
-\subsubsection{E4. DSI}
-La Dirección de Servicios Informáticos (DSI) entrega los datos con que se mantienen al día los registros de usuarios de la Biblioteca. Realiza una carga masiva de datos de estudiantes, académicos y funcionarios desde el SDI hacia Horizon. La Biblioteca también le pide listados de alumnos por carrera. El diagrama no especifica el formato de los datos ni el mecanismo técnico utilizado para transferirlos.
+\subsubsection{E4. DSI}\label{cod:E4}
+La Dirección de Servicios Informáticos (DSI) entrega los datos con que se mantienen al día los registros de usuarios de la Biblioteca. Realiza una carga masiva de datos de estudiantes, académicos y funcionarios desde el SDI hacia Horizon. La Biblioteca también le pide listados de alumnos por carrera.
 
-\subsubsection{E5. Departamento Académico}
+\subsubsection{E5. Departamento Académico}\label{cod:E5}
 El Departamento Académico interactúa con la Biblioteca para gestionar las colecciones móviles. Envía la solicitud de colección móvil y recibe el formulario oficial del préstamo o, si la solicitud no se aprueba, el rechazo correspondiente. Como el préstamo dura un año, la Biblioteca le solicita la renovación anual y el departamento devuelve el documento de renovación. Si un libro se daña durante el préstamo, la Biblioteca solicita su restitución y el departamento debe reponerlo; según el levantamiento, esta situación aún no ha ocurrido.
 
-\subsubsection{E6. Proveedor}
+\subsubsection{E6. Proveedor}\label{cod:E6}
 El proveedor participa en la adquisición de libros físicos y digitales. La Biblioteca le solicita cotizaciones y recibe las ofertas correspondientes. Una vez realizada la compra, el proveedor entrega directamente a la Biblioteca los libros físicos y, en el caso de los libros digitales, sus URL de acceso, que se registran en el catálogo.
 
-\subsubsection{E7. Contraloría}
+\subsubsection{E7. Contraloría}\label{cod:E7}
 La Contraloría pide a la Biblioteca el listado del inventario bibliográfico, que incluye los libros de las colecciones móviles, y lo usa como antecedente para fiscalizar.
 
-\subsubsection{E8. Invitado / Comunidad externa}
+\subsubsection{E8. Invitado / Comunidad externa}\label{cod:E8}
 Esta entidad representa a las personas que no forman parte de la comunidad universitaria o que no están registradas en Horizon. Puede solicitar ingreso a la Biblioteca como invitado, en cuyo caso obtiene acceso solo a los servicios en sala. También puede proponer actividades e inscribirse en ellas. La Biblioteca responde a esas propuestas y le envía invitaciones a sus actividades.
 
-\subsubsection{E9. Autoridades Universitarias}
+\subsubsection{E9. Autoridades Universitarias}\label{cod:E9}
 Las autoridades universitarias comunican mandatos para que la Biblioteca participe en actividades institucionales, como ferias, la universidad abierta y visitas institucionales. En el diagrama, este mandato es el único flujo que conecta a esta entidad con el sistema.
 
-\subsubsection{E10. Institución Receptora}
+\subsubsection{E10. Institución Receptora}\label{cod:E10}
 La Institución Receptora es la organización que recibe los libros descartados por la Biblioteca, como un colegio, un centro penitenciario o un centro de reinserción social. La Biblioteca le entrega los libros con su listado, y la institución responde con un acuse de recibo informal.
 
 \section{DFD Nivel 1}
@@ -72,7 +74,7 @@ La Institución Receptora es la organización que recibe los libros descartados 
 \end{figure}
 
 \subsection{Almacenes de datos}
-Horizon es el software de gestión bibliotecaria utilizado por la Biblioteca Central. En el DFD, los almacenes D1, D2 y D3 representan la información que se administra en este sistema: el catálogo y los ítems, los préstamos y transacciones, y los usuarios y sanciones. Los almacenes D4 a D7 corresponden a planillas y repositorios que la Biblioteca mantiene fuera de Horizon.
+Horizon es el software de gestión bibliotecaria utilizado por la Biblioteca Central. En el DFD, los almacenes \cod{D1}, \cod{D2} y \cod{D3} representan la información que se administra en este sistema: el catálogo y los ítems, los préstamos y transacciones, y los usuarios y sanciones. Los almacenes \cod{D4} a \cod{D7} corresponden a planillas y repositorios que la Biblioteca mantiene fuera de Horizon.
 
 \begin{description}
     \item[\textbf{D1.}] \textbf{Catálogo e ítems (Horizon).} Contiene los registros bibliográficos en formato MARC21 y la información que permite identificar cada ejemplar y conocer su estado.
@@ -84,95 +86,95 @@ Horizon es el software de gestión bibliotecaria utilizado por la Biblioteca Cen
     \item[\textbf{D7.}] \textbf{Drive de actas de descarte.} Archiva las actas de los libros dados de baja.
 \end{description}
 
-\subsubsection{D1. Catálogo e ítems (Horizon)}
+\subsubsection{D1. Catálogo e ítems (Horizon)}\label{cod:D1}
 Este almacén contiene los registros bibliográficos de los títulos catalogados, elaborados en formato MARC21 y complementados con la clasificación Dewey y Cutter. También conserva los registros de existencias e ítems, con su tipo, sede y estado, que permiten consultar la disponibilidad y seguir los cambios del material durante su procesamiento, préstamo, inventario o baja. Horizon no registra la ubicación física de los libros en las estanterías.
 
-\subsubsection{D2. Préstamos y transacciones (Horizon)}
+\subsubsection{D2. Préstamos y transacciones (Horizon)}\label{cod:D2}
 En este almacén se registran las operaciones de circulación realizadas en Horizon: los préstamos y devoluciones de libros y otros ítems, además del ingreso a sala, que se registra como el préstamo y la devolución de una silla. Los plazos de préstamo se aplican según el tipo de usuario y el tipo de ítem. El historial de transacciones también se consulta para obtener datos de préstamos y de uso en sala, por ejemplo al preparar los antecedentes de acreditación.
 
-\subsubsection{D3. Usuarios y sanciones (Horizon)}
+\subsubsection{D3. Usuarios y sanciones (Horizon)}\label{cod:D3}
 Este almacén reúne los registros de los usuarios y sus roles, que se consultan para validar quién puede utilizar los servicios y en qué condiciones. La DSI carga masivamente en Horizon los datos de estudiantes, académicos y funcionarios desde el SDI; los funcionarios a honorarios se incorporan manualmente a partir de un memo con su nombre y RUT. También se registran las multas y sanciones por atraso: la multa es monetaria y la sanción restringe temporalmente nuevos préstamos. El pago se realiza en Tesorería, fuera del sistema; cuando el usuario presenta el comprobante en la Biblioteca, la multa se elimina de su registro.
 
-\subsubsection{D4. Excel de registro e inventario}
+\subsubsection{D4. Excel de registro e inventario}\label{cod:D4}
 El DFD agrupa en este almacén dos planillas que el levantamiento identifica por separado. La primera es el Excel de ingreso de libros, completado manualmente, que registra la carrera o el carácter transversal del libro, el número de registro, el autor, el título, la edición, el año, las observaciones y el origen (donación o adquisición). Esta planilla no está vinculada con Horizon, y su número de registro se timbra en el libro. La segunda contiene el resultado de cada inventario y el listado acumulado de libros perdidos, que se conserva para utilizarlo en los inventarios siguientes.
 
-\subsubsection{D5. Drive de libros digitalizados}
+\subsubsection{D5. Drive de libros digitalizados}\label{cod:D5}
 Este Drive conserva copias digitales de libros físicos escaneados, además de tesis, mapas y fotografías. Por cada libro digitalizado se crea en Horizon un registro MARC sin existencia física, desde el cual se enlaza el archivo; el acceso requiere correo institucional. El Drive no genera estadísticas de uso. Los libros digitales comprados, en cambio, se adquieren en plataformas y se registran en Horizon mediante su ficha y su URL, por lo que no se almacenan necesariamente en este Drive.
 
-\subsubsection{D6. Documentos de colecciones móviles}
+\subsubsection{D6. Documentos de colecciones móviles}\label{cod:D6}
 Este almacén contiene la lista de libros prestados a los departamentos y su ubicación, los formularios oficiales de préstamo y los documentos de renovación anual. Los préstamos duran un año y, antes de la entrega, los ítems quedan en estado ``prestado departamento'' en Horizon. La lista también se consulta al preparar el listado del inventario general, que puede ser solicitado por la Contraloría. Las colecciones móviles identificadas en el levantamiento corresponden a Derecho, Auditoría, Técnico en Enfermería y Gaia Antártica.
 
-\subsubsection{D7. Drive de actas de descarte}
+\subsubsection{D7. Drive de actas de descarte}\label{cod:D7}
 En este Drive interno se archiva el acta de descarte, una planilla Excel que reúne los libros dados de baja. El acta se elabora después de seleccionar y validar los títulos, prepararlos físicamente y entregarlos a una institución receptora, y se conserva como respaldo del material retirado. Una vez elaborada, los libros se eliminan de Horizon.
 
 \subsection{Procesos}
 
 El DFD de nivel 1 divide el sistema en ocho procesos. Cada uno agrupa actividades con un mismo objetivo y se conecta con las entidades externas del nivel 0 y con los almacenes ya descritos.
 
-\subsubsection{P1. Catalogación y procesamiento técnico}
+\subsubsection{P1. Catalogación y procesamiento técnico}\label{cod:P1}
 Este proceso registra el ingreso de material a la Biblioteca, lo cataloga, lo prepara físicamente y lo deja disponible para circulación. El material ingresa por dos vías: donación o compra.
 
-En el caso de las donaciones, el Donante (E3) entrega el libro y sus datos de contacto en el mesón de atención; cuando existe contacto, la Biblioteca le envía un correo de agradecimiento. Si el libro está en buen estado, se consulta su relevancia al Jefe de carrera o experto disciplinar (E1) por correo electrónico. Solo los libros considerados relevantes ingresan a la colección y se registran como donación; los demás, o aquellos cuya consulta no recibe respuesta, quedan en libros libres.
+En el caso de las donaciones, el Donante (\cod{E3}) entrega el libro y sus datos de contacto en el mesón de atención; cuando existe contacto, la Biblioteca le envía un correo de agradecimiento. Si el libro está en buen estado, se consulta su relevancia al Jefe de carrera o experto disciplinar (\cod{E1}) por correo electrónico. Solo los libros considerados relevantes ingresan a la colección y se registran como donación; los demás, o aquellos cuya consulta no recibe respuesta, quedan en libros libres.
 
-En el caso de las compras, el Jefe de carrera (E1) solicita apoyo para cotizar la bibliografía de interés. La Biblioteca pide la cotización al Proveedor (E6), la recibe y la remite al jefe de carrera. La licitación la tramita la carrera, fuera del sistema. Una vez adquiridos, el proveedor entrega los libros físicos o las URL de acceso de los libros digitales, que se registran como adquisición.
+En el caso de las compras, el Jefe de carrera (\cod{E1}) solicita apoyo para cotizar la bibliografía de interés. La Biblioteca pide la cotización al Proveedor (\cod{E6}), la recibe y la remite al jefe de carrera. La licitación la tramita la carrera, fuera del sistema. Una vez adquiridos, el proveedor entrega los libros físicos o las URL de acceso de los libros digitales, que se registran como adquisición.
 
-Cada libro físico se anota en el Excel de registro e inventario (D4), donde se le asigna un número de registro correlativo, y se cataloga en Horizon (D1) en formato MARC21 con clasificación Dewey y Cutter, creando sus existencias, tipo de ítem y sede. Ambos registros no están vinculados entre sí. Durante el procesamiento técnico el ítem permanece en estado PT: se plastifica, se etiqueta, se le asigna código de barras, se timbra con el número de registro y se le coloca la cinta de seguridad. Finalmente, pasa a circulación y se ubica en la estantería.
+Cada libro físico se anota en el Excel de registro e inventario (\cod{D4}), donde se le asigna un número de registro correlativo, y se cataloga en Horizon (\cod{D1}) en formato MARC21 con clasificación Dewey y Cutter, creando sus existencias, tipo de ítem y sede. Ambos registros no están vinculados entre sí. Durante el procesamiento técnico el ítem permanece en estado PT: se plastifica, se etiqueta, se le asigna código de barras, se timbra con el número de registro y se le coloca la cinta de seguridad. Finalmente, pasa a circulación y se ubica en la estantería.
 
-Los libros digitalizados se escanean y se guardan en el Drive de libros digitalizados (D5); en Horizon se crea un registro MARC sin existencia física que enlaza al archivo. Los libros digitales comprados se registran en Horizon mediante su ficha y URL.
+Los libros digitalizados se escanean y se guardan en el Drive de libros digitalizados (\cod{D5}); en Horizon se crea un registro MARC sin existencia física que enlaza al archivo. Los libros digitales comprados se registran en Horizon mediante su ficha y URL.
 
-\subsubsection{P2. Circulación}
+\subsubsection{P2. Circulación}\label{cod:P2}
 Este proceso cubre la atención diaria a los usuarios: préstamos, devoluciones, ingreso a sala, acceso al material digital y multas.
 
-El Usuario (E2) solicita un ítem identificándose con su RUT o credencial. El proceso consulta en Horizon los datos del usuario (D3) y la disponibilidad del ítem (D1), aplica la normativa que corresponde según el tipo de usuario y de ítem, y registra el préstamo en D2, entregando el comprobante respectivo. Además de libros, se prestan logias, notebooks, bicicletas, audífonos, mapas y otros materiales; las logias se catalogan como un documento cuyo título es la sala y cuyas copias son sus puestos, y para solicitarlas se requiere el RUT de tres personas.
+El Usuario (\cod{E2}) solicita un ítem identificándose con su RUT o credencial. El proceso consulta en Horizon los datos del usuario (\cod{D3}) y la disponibilidad del ítem (\cod{D1}), aplica la normativa que corresponde según el tipo de usuario y de ítem, y registra el préstamo en \cod{D2}, entregando el comprobante respectivo. Además de libros, se prestan logias, notebooks, bicicletas, audífonos, mapas y otros materiales; las logias se catalogan como un documento cuyo título es la sala y cuyas copias son sus puestos, y para solicitarlas se requiere el RUT de tres personas.
 
-Al recibir una devolución, el proceso la registra en D2 y actualiza el estado del ítem. Si la devolución se realiza fuera de plazo, se registran en D3 una multa monetaria y una sanción que restringe temporalmente nuevos préstamos, y se emite la boleta de la multa. El pago se efectúa en Tesorería, fuera del sistema; cuando el usuario presenta el comprobante, se elimina la multa de su registro.
+Al recibir una devolución, el proceso la registra en \cod{D2} y actualiza el estado del ítem. Si la devolución se realiza fuera de plazo, se registran en \cod{D3} una multa monetaria y una sanción que restringe temporalmente nuevos préstamos, y se emite la boleta de la multa. El pago se efectúa en Tesorería, fuera del sistema; cuando el usuario presenta el comprobante, se elimina la multa de su registro.
 
-El ingreso a sala se registra, de forma opcional, como el préstamo y la devolución inmediata de una silla, lo que deja constancia del uso de la sala en D2. Cuando la persona no está registrada en Horizon, como ocurre con el Invitado o la comunidad externa (E8), se utiliza el perfil genérico ``Invitado'', que solo permite acceder a los servicios en sala. El proceso también responde las consultas de catálogo con información de disponibilidad y entrega a los usuarios identificados con correo institucional el enlace a los libros digitales.
+El ingreso a sala se registra, de forma opcional, como el préstamo y la devolución inmediata de una silla, lo que deja constancia del uso de la sala en \cod{D2}. Cuando la persona no está registrada en Horizon, como ocurre con el Invitado o la comunidad externa (\cod{E8}), se utiliza el perfil genérico ``Invitado'', que solo permite acceder a los servicios en sala. El proceso también responde las consultas de catálogo con información de disponibilidad y entrega a los usuarios identificados con correo institucional el enlace a los libros digitales.
 
-\subsubsection{P3. Gestión de colecciones móviles}
+\subsubsection{P3. Gestión de colecciones móviles}\label{cod:P3}
 Este proceso administra el préstamo de libros a departamentos académicos por períodos prolongados, conforme a un reglamento propio. Actualmente existen colecciones móviles en Derecho, Auditoría, Técnico en Enfermería y Gaia Antártica.
 
-El proceso se inicia con una solicitud de colección móvil del Departamento Académico (E5), enviada por correo sin un formato definido, o bien a partir de libros derivados desde el proceso de descarte (P5). Antes de aprobar la solicitud, se verifica en Horizon que al menos una copia de cada título permanezca en la Biblioteca. Si la solicitud se rechaza, se comunica la respuesta al departamento.
+El proceso se inicia con una solicitud de colección móvil del Departamento Académico (\cod{E5}), enviada por correo sin un formato definido, o bien a partir de libros derivados desde el proceso de descarte (\cod{P5}). Antes de aprobar la solicitud, se verifica en Horizon que al menos una copia de cada título permanezca en la Biblioteca. Si la solicitud se rechaza, se comunica la respuesta al departamento.
 
-Cuando se aprueba, la Biblioteca completa el formulario oficial del préstamo y, antes de la entrega, cambia el estado de los ítems a ``prestado departamento'' en D1. El formulario, la lista de libros prestados y su ubicación se guardan en los documentos de colecciones móviles (D6). El préstamo dura un año y debe renovarse anualmente; la Biblioteca solicita la renovación al departamento y archiva el documento correspondiente en D6. Si un libro sufre daños, el departamento debe restituirlo.
+Cuando se aprueba, la Biblioteca completa el formulario oficial del préstamo y, antes de la entrega, cambia el estado de los ítems a ``prestado departamento'' en \cod{D1}. El formulario, la lista de libros prestados y su ubicación se guardan en los documentos de colecciones móviles (\cod{D6}). El préstamo dura un año y debe renovarse anualmente; la Biblioteca solicita la renovación al departamento y archiva el documento correspondiente en \cod{D6}. Si un libro sufre daños, el departamento debe restituirlo.
 
-\subsubsection{P4. Control de inventario físico}
+\subsubsection{P4. Control de inventario físico}\label{cod:P4}
 Este proceso verifica la existencia física de los recursos bibliográficos y depura aquellos que se encuentran perdidos. Se realiza periódicamente, idealmente una vez al año, y puede extenderse por alrededor de tres meses. Como trabajo previo y continuo, las asistentes ordenan las estanterías según la clasificación.
 
-Primero se define el alcance del inventario según lugar, colección y tipo de ítem, considerando solo los ítems en circulación. Los ítems seleccionados pasan del estado ``estante'' al estado ``inventario'' en D1. Luego se lee el código de barras de cada libro y los ítems leídos quedan ``en tránsito''. Tras una segunda revisión, los ítems no encontrados se marcan como ``extraviado''.
+Primero se define el alcance del inventario según lugar, colección y tipo de ítem, considerando solo los ítems en circulación. Los ítems seleccionados pasan del estado ``estante'' al estado ``inventario'' en \cod{D1}. Luego se lee el código de barras de cada libro y los ítems leídos quedan ``en tránsito''. Tras una segunda revisión, los ítems no encontrados se marcan como ``extraviado''.
 
-El proceso consulta el listado de libros perdidos de inventarios anteriores en D4 y guarda allí el nuevo listado. Si un ítem lleva más de dos años sin aparecer, se da de baja y se elimina de Horizon. Al cierre se elabora un informe o balance final de uso interno.
+El proceso consulta el listado de libros perdidos de inventarios anteriores en \cod{D4} y guarda allí el nuevo listado. Si un ítem lleva más de dos años sin aparecer, se da de baja y se elimina de Horizon. Al cierre se elabora un informe o balance final de uso interno.
 
-Además, este proceso atiende la solicitud de la Contraloría (E7), a la que entrega el listado del inventario bibliográfico. Para elaborarlo se consulta la lista de libros prestados y su ubicación en D6, de modo que el listado también incluya las colecciones móviles.
+Además, este proceso atiende la solicitud de la Contraloría (\cod{E7}), a la que entrega el listado del inventario bibliográfico. Para elaborarlo se consulta la lista de libros prestados y su ubicación en \cod{D6}, de modo que el listado también incluya las colecciones móviles.
 
-\subsubsection{P5. Descarte de colección}
+\subsubsection{P5. Descarte de colección}\label{cod:P5}
 Este proceso retira de la colección el material que ya no resulta pertinente, de acuerdo con criterios reglamentados. Se hace una vez al año, con una meta de 1.000 copias descartadas, porque el espacio de la Biblioteca es limitado.
 
-La bibliotecóloga extrae desde Horizon (D1) el catálogo de libros con su número de préstamos y la fecha del último préstamo, y lo filtra manualmente. Con esa información elabora una propuesta técnica que indica las copias propuestas, el motivo del descarte y el destino de los libros. Entre los criterios se consideran el material obsoleto, deteriorado o con riesgo biológico, los soportes ilegibles y los casos de fuerza mayor.
+La bibliotecóloga extrae desde Horizon (\cod{D1}) el catálogo de libros con su número de préstamos y la fecha del último préstamo, y lo filtra manualmente. Con esa información elabora una propuesta técnica que indica las copias propuestas, el motivo del descarte y el destino de los libros. Entre los criterios se consideran el material obsoleto, deteriorado o con riesgo biológico, los soportes ilegibles y los casos de fuerza mayor.
 
-La propuesta, en formato Excel, se envía junto con el protocolo de descarte al Jefe de carrera o experto disciplinar (E1), cuya respuesta es obligatoria para continuar. Si el libro es transversal, se consulta a varias carreras y basta con que una lo requiera para conservarlo. Algunos títulos pueden derivarse al proceso de colecciones móviles (P3).
+La propuesta, en formato Excel, se envía junto con el protocolo de descarte al Jefe de carrera o experto disciplinar (\cod{E1}), cuya respuesta es obligatoria para continuar. Si el libro es transversal, se consulta a varias carreras y basta con que una lo requiera para conservarlo. Algunos títulos pueden derivarse al proceso de colecciones móviles (\cod{P3}).
 
-Los libros aprobados se preparan físicamente, se les retira el membrete y su estado cambia a ``baja'' en D1. Luego se entregan a una Institución Receptora (E10) junto con su listado, y esta devuelve un acuse de recibo. Finalmente, se elabora el acta de descarte, que se archiva en D7, y los libros se eliminan de Horizon.
+Los libros aprobados se preparan físicamente, se les retira el membrete y su estado cambia a ``baja'' en \cod{D1}. Luego se entregan a una Institución Receptora (\cod{E10}) junto con su listado, y esta devuelve un acuse de recibo. Finalmente, se elabora el acta de descarte, que se archiva en \cod{D7}, y los libros se eliminan de Horizon.
 
-\subsubsection{P6. Acreditación}
+\subsubsection{P6. Acreditación}\label{cod:P6}
 Este proceso elabora los reportes estadísticos de uso de la Biblioteca que las carreras necesitan para sus procesos de acreditación.
 
-El proceso se inicia cuando el Jefe de carrera (E1) envía por correo una solicitud de reporte, generalmente acompañada del formato que debe completarse y de la bibliografía del programa académico. A partir de esta solicitud, la Biblioteca extrae desde Horizon los préstamos y el uso en sala de los últimos cinco años (D2), junto con los títulos disponibles en el catálogo (D1). Para separar la información de la carrera, utiliza los datos de usuarios registrados en D3 y los cruza manualmente por RUT de estudiantes o por títulos de la bibliografía.
+El proceso se inicia cuando el Jefe de carrera (\cod{E1}) envía por correo una solicitud de reporte, generalmente acompañada del formato que debe completarse y de la bibliografía del programa académico. A partir de esta solicitud, la Biblioteca extrae desde Horizon los préstamos y el uso en sala de los últimos cinco años (\cod{D2}), junto con los títulos disponibles en el catálogo (\cod{D1}). Para separar la información de la carrera, utiliza los datos de usuarios registrados en \cod{D3} y los cruza manualmente por RUT de estudiantes o por títulos de la bibliografía.
 
 Con esta información se completa el reporte y se envía al jefe de carrera, junto con un Excel con los datos de la bibliografía. El reporte no se archiva en ningún almacén oficial, por lo que el proceso no escribe en los almacenes del sistema.
 
-\subsubsection{P7. Servicios comunitarios}
+\subsubsection{P7. Servicios comunitarios}\label{cod:P7}
 Este proceso reúne las actividades con que la Biblioteca apoya a los estudiantes y acerca el conocimiento universitario a la comunidad.
 
-Las actividades propias de la Biblioteca son planificadas por la jefa de biblioteca y evaluadas por el Comité Creativo, que analiza su factibilidad, fecha, posibles conflictos con otras actividades y complejidad. Las actividades aprobadas son organizadas por el propio personal y difundidas mediante invitaciones dirigidas al Invitado o comunidad externa (E8), que puede inscribirse en ellas.
+Las actividades propias de la Biblioteca son planificadas por la jefa de biblioteca y evaluadas por el Comité Creativo, que analiza su factibilidad, fecha, posibles conflictos con otras actividades y complejidad. Las actividades aprobadas son organizadas por el propio personal y difundidas mediante invitaciones dirigidas al Invitado o comunidad externa (\cod{E8}), que puede inscribirse en ellas.
 
-El Invitado o comunidad externa (E8) también puede proponer actividades por correo electrónico; la Biblioteca evalúa la propuesta y responde si es aceptada o rechazada. Por su parte, las Autoridades Universitarias (E9) comunican mandatos para que la Biblioteca participe en actividades institucionales, como ferias, la universidad abierta y visitas.
+El Invitado o comunidad externa (\cod{E8}) también puede proponer actividades por correo electrónico; la Biblioteca evalúa la propuesta y responde si es aceptada o rechazada. Por su parte, las Autoridades Universitarias (\cod{E9}) comunican mandatos para que la Biblioteca participe en actividades institucionales, como ferias, la universidad abierta y visitas.
 
 Este proceso no lee ni escribe en los almacenes del sistema: la planificación no se documenta y no se registran evaluaciones ni retroalimentación de las actividades.
 
-\subsubsection{P8. Actualización de la base de datos de usuarios}
+\subsubsection{P8. Actualización de la base de datos de usuarios}\label{cod:P8}
 Este proceso mantiene actualizado el registro de usuarios que utilizan los demás procesos, en particular circulación y acreditación.
 
-La DSI (E4) realiza una carga masiva desde el SDI hacia Horizon con los datos de estudiantes, académicos y funcionarios, que quedan registrados en D3 con su rol correspondiente. Los funcionarios a honorarios no forman parte de esta carga; se incorporan manualmente a partir de un memo que informa su nombre y RUT.
+La DSI (\cod{E4}) realiza una carga masiva desde el SDI hacia Horizon con los datos de estudiantes, académicos y funcionarios, que quedan registrados en \cod{D3} con su rol correspondiente. Los funcionarios a honorarios no forman parte de esta carga; se incorporan manualmente a partir de un memo, enviado por el jefe de carrera, que informa su nombre y RUT.
 
 La Biblioteca también puede pedir a la DSI listados de alumnos por carrera, que sirven para identificar a los usuarios de cada una.

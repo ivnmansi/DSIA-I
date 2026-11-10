@@ -4,14 +4,14 @@
 \section{Propuesta 1: Repositorio digital institucional para libros digitalizados}
 
 \subsection{Problema y diagnóstico}
-La Biblioteca Central digitaliza libros físicos priorizando la bibliografía básica y complementaria de las carreras con estudiantes en situación de discapacidad. Los archivos resultantes, junto con tesis, mapas y fotografías digitales, se almacenan actualmente en un Drive (D5). Para cada libro digitalizado se crea en Horizon un registro MARC sin existencia física, desde el cual se enlaza el archivo.
+La Biblioteca Central digitaliza libros físicos priorizando la bibliografía básica y complementaria de las carreras con estudiantes en situación de discapacidad. Los archivos resultantes, junto con tesis, mapas y fotografías digitales, se almacenan actualmente en un Drive (\cod{D5}). Para cada libro digitalizado se crea en Horizon un registro MARC sin existencia física, desde el cual se enlaza el archivo.
 
 La situación actual presenta estos problemas:
 
 \begin{itemize}
-    \item \textbf{Ausencia de estadísticas de uso.} El Drive no permite visualizar cuántas veces ni por quién se consulta cada libro digitalizado. Por eso ese material queda fuera de los reportes de acreditación (P6), que piden información sobre el uso de la bibliografía de los programas.
+    \item \textbf{Ausencia de estadísticas de uso.} El Drive no permite visualizar cuántas veces ni por quién se consulta cada libro digitalizado. Por eso ese material queda fuera de los reportes de acreditación (\cod{P6}), que piden información sobre el uso de la bibliografía de los programas.
     \item \textbf{Almacenamiento no especializado.} El Drive es un repositorio de archivos de propósito general: no ofrece catálogo, búsqueda por metadatos, organización por carrera ni lector integrado.
-    \item \textbf{Control de acceso limitado.} El acceso depende de compartir enlaces del Drive, lo que dificulta controlar quién utiliza el material. Esto importa porque la digitalización se apoya en un vacío legal en materia de derechos de autor.
+    \item \textbf{Control de acceso limitado.} El Drive solo restringe el acceso a cuentas con correo institucional: cualquier persona con el enlace y una cuenta de la Universidad puede abrir o descargar el archivo, y no queda registro de quién lo hizo. Esto importa porque la digitalización se apoya en un vacío legal en materia de derechos de autor.
     \item \textbf{Dependencia de una cuenta de terceros.} El material queda alojado en un servicio externo, fuera del control directo de la Biblioteca.
 \end{itemize}
 
@@ -31,10 +31,10 @@ La situación actual presenta estos problemas:
 
 \paragraph{Incluye:}
 \begin{itemize}
-    \item Los libros digitalizados por la Biblioteca y el resto del material actualmente almacenado en D5 (tesis, mapas y fotografías).
+    \item Los libros digitalizados por la Biblioteca y el resto del material actualmente almacenado en \cod{D5} (tesis, mapas y fotografías).
     \item La adquisición y configuración del servidor NAS, la instalación de la plataforma y la migración de los archivos existentes.
     \item La configuración de la plataforma: traducción al español, desactivación de funciones no pertinentes.
-    \item La actualización de los procesos P1 (Catalogación y procesamiento técnico), P2 (Circulación) y P6 (Acreditación) en lo que respecta al material digitalizado.
+    \item La actualización de los procesos \cod{P1} (Catalogación y procesamiento técnico), \cod{P2} (Circulación) y \cod{P6} (Acreditación) en lo que respecta al material digitalizado.
 \end{itemize}
 
 \paragraph{No incluye:}
@@ -46,13 +46,13 @@ La situación actual presenta estos problemas:
 \end{itemize}
 
 \subsection{Descripción de la solución}
-La solución reemplaza el almacén D5 por un repositorio digital compuesto por un servidor NAS y una instancia de BookOrbit. Sus componentes son los siguientes.
+La solución reemplaza el almacén \cod{D5} por un repositorio digital compuesto por un servidor NAS y una instancia de BookOrbit. Sus componentes son los siguientes.
 
 \subsubsection{Tecnología}
 \begin{itemize}
     \item \textbf{Servidor NAS.} Equipo de almacenamiento en red con soporte para contenedores Docker (por ejemplo, Synology o TrueNAS), configurado con redundancia de discos y respaldos periódicos. Almacena los archivos digitalizados y ejecuta la plataforma.
     \item \textbf{BookOrbit.} Plataforma de código abierto y autoalojada para la gestión y lectura de bibliotecas digitales, distribuida bajo licencia GNU AGPL v3.0. Ofrece un lector web para PDF y otros formatos, organización en bibliotecas y colecciones, búsqueda, metadatos automáticos, gestión de múltiples usuarios con permisos y estadísticas de lectura. Se ejecuta como un contenedor (backend Node.js/NestJS y frontend Vue) junto a una base de datos PostgreSQL.
-    \item \textbf{Fork institucional.} Copia propia del repositorio de BookOrbit, publicada en GitHub para cumplir con la licencia AGPL, sobre la cual se realizan las adaptaciones: interfaz en español, imagen de la Biblioteca, desactivación de funciones orientadas al uso personal (sincronización con lectores Kobo, Kindle y servicios externos de lectura).
+    \item \textbf{Fork institucional.} Copia propia del repositorio de BookOrbit, publicada en un repositorio público (por ejemplo, GitHub), porque la licencia AGPL obliga a ofrecer el código modificado a quienes usan la plataforma por la red. Sobre ella la cual se realizan las adaptaciones: interfaz en español, imagen de la Biblioteca, desactivación de funciones orientadas al uso personal (sincronización con lectores Kobo, Kindle y servicios externos de lectura).
     \item \textbf{Acceso.} La plataforma se publica en la red universitaria mediante un proxy inverso con HTTPS. La autenticación puede realizarse con cuentas locales o, preferentemente, mediante el inicio de sesión institucional por OIDC, sujeto a la disponibilidad de un proveedor compatible en la Universidad.
 \end{itemize}
 
@@ -70,13 +70,13 @@ El flujo de digitalización se mantiene, pero los archivos escaneados se deposit
     \item \textbf{Usuarios de la comunidad universitaria:} consultan y leen el material desde cualquier dispositivo.
 \end{itemize}
 
-\subsection{Modelo propuesto}
-En el modelo propuesto, el almacén D5 \textit{Drive de libros digitalizados} se reemplaza por \textit{D5 Repositorio digital (NAS + BookOrbit)}. Los cambios respecto del modelo actual se concentran en tres procesos:
+\subsection{Modelo propuesto (TO-BE)}
+En el modelo propuesto, el almacén \cod{D5} \textit{Drive de libros digitalizados} se reemplaza por \textit{D5 Repositorio digital (NAS + BookOrbit)}. Los cambios respecto del modelo actual se concentran en tres procesos:
 
 \begin{itemize}
-    \item \textbf{P1. Catalogación y procesamiento técnico.} Tras escanear el libro, el archivo se deposita en la carpeta de entrada del repositorio. El catalogador revisa y completa los metadatos, publica el título en la biblioteca correspondiente y lo asigna a las colecciones de la carrera. Luego crea en Horizon (D1) el registro MARC sin existencia física, ahora con el enlace estable al título en el repositorio.
-    \item \textbf{P2. Circulación.} El Usuario (E2) accede al libro digital desde el enlace del catálogo o desde la plataforma. El repositorio valida su identidad antes de permitir la lectura y registra cada consulta. Ya no hace falta compartir un enlace del Drive.
-    \item \textbf{P6. Acreditación.} Además de los préstamos y el uso en sala registrados en Horizon (D2), el proceso lee desde D5 las estadísticas de uso de los libros digitalizados de la bibliografía del programa, de modo que el reporte considere también el material digital.
+    \item \textbf{P1. Catalogación y procesamiento técnico.} Tras escanear el libro, el archivo se deposita en la carpeta de entrada del repositorio. El catalogador revisa y completa los metadatos, publica el título en la biblioteca correspondiente y lo asigna a las colecciones de la carrera. Luego crea en Horizon (\cod{D1}) el registro MARC sin existencia física, ahora con el enlace estable al título en el repositorio.
+    \item \textbf{P2. Circulación.} El Usuario (\cod{E2}) accede al libro digital desde el enlace del catálogo o desde la plataforma. El repositorio valida su identidad antes de permitir la lectura y registra cada consulta. Ya no hace falta compartir un enlace del Drive.
+    \item \textbf{P6. Acreditación.} Además de los préstamos y el uso en sala registrados en Horizon (\cod{D2}), el proceso lee desde \cod{D5} las estadísticas de uso de los libros digitalizados de la bibliografía del programa, de modo que el reporte considere también el material digital.
 \end{itemize}
 
 \subsection{Requerimientos}
@@ -111,20 +111,20 @@ En el modelo propuesto, el almacén D5 \textit{Drive de libros digitalizados} se
         \hline
         \textbf{Almacén} & \textbf{Cambio} & \textbf{Descripción} \\
         \hline
-        D5. Drive de libros digitalizados & Se reemplaza & Pasa a ser \textit{D5. Repositorio digital (NAS + BookOrbit)}. Contiene los archivos, sus metadatos, los usuarios con acceso y el registro de consultas. Los archivos actuales se migran a este almacén. \\
+        \cod{D5}. Drive de libros digitalizados & Se reemplaza & Pasa a ser \textit{D5. Repositorio digital (NAS + BookOrbit)}. Contiene los archivos, sus metadatos, los usuarios con acceso y el registro de consultas. Los archivos actuales se migran a este almacén. \\
         \hline
-        D1. Catálogo e ítems (Horizon) & Se modifica & Los registros MARC de los libros digitalizados enlazan al título en el repositorio en lugar de al archivo del Drive. \\
+        \cod{D1}. Catálogo e ítems (Horizon) & Se modifica & Los registros MARC de los libros digitalizados enlazan al título en el repositorio en lugar de al archivo del Drive. \\
         \hline
-        D3. Usuarios y sanciones (Horizon) & Sin cambios & El repositorio gestiona sus propios usuarios. Si se integra la autenticación institucional, ambos sistemas comparten la misma fuente de identidad, sin modificar D3. \\
+        \cod{D3}. Usuarios y sanciones (Horizon) & Sin cambios & El repositorio gestiona sus propios usuarios. Si se integra la autenticación institucional, ambos sistemas comparten la misma fuente de identidad, sin modificar \cod{D3}. \\
         \hline
-        D2, D4, D6 y D7 & Sin cambios & No intervienen en la gestión del material digitalizado. \\
+        \cod{D2}, \cod{D4}, \cod{D6} y \cod{D7} & Sin cambios & No intervienen en la gestión del material digitalizado. \\
         \hline
     \end{tabular}
     \caption{Almacenes afectados por la propuesta 1.}
     \label{tab:almacenes-p1}
 \end{table}
 
-La propuesta agrega un flujo de datos de D5 a P6 con las estadísticas de uso de los libros digitalizados, que hoy no existe porque el Drive no genera esa información.
+La propuesta agrega un flujo de datos de \cod{D5} a \cod{P6} con las estadísticas de uso de los libros digitalizados, que hoy no existe porque el Drive no genera esa información.
 
 \subsection{Factibilidad}
 
@@ -181,10 +181,10 @@ La propuesta agrega un flujo de datos de D5 a P6 con las estadísticas de uso de
 \end{enumerate}
 
 
-\section{Propuesta 2: Tótem de autoatención para el registro de ingreso a Biblioteca Central UMAG}
+\section{Propuesta 2: Tótem de autoatención para el registro de ingreso a la Biblioteca Central UMAG}
 
 \subsection{Problema y diagnóstico}
-Hoy el ingreso de los usuarios a la sala de la Biblioteca Central se registra en el mesón de circulación (P2). El funcionario solicita el RUT del usuario y lo registra en Horizon como el préstamo y la devolución inmediata de un ``puesto de estudio'' (una silla). Este registro queda en el almacén de préstamos y transacciones (D2) y es la fuente de las estadísticas de uso de la biblioteca que solicitan los jefes de carrera para los reportes de acreditación (P6).
+Hoy el ingreso de los usuarios a la sala de la Biblioteca Central se registra en el mesón de circulación (\cod{P2}). El funcionario solicita el RUT del usuario y lo registra en Horizon como el préstamo y la devolución inmediata de un ``puesto de estudio'' (una silla). Este registro queda en el almacén de préstamos y transacciones (\cod{D2}) y es la fuente de las estadísticas de uso de la biblioteca que solicitan los jefes de carrera para los reportes de acreditación (\cod{P6}).
 
 Este procedimiento tiene varios problemas:
 
@@ -215,7 +215,7 @@ Este procedimiento tiene varios problemas:
     \item La instalación de un tótem en la entrada de la Biblioteca Central, con su equipo, su software y su conexión a la red.
     \item El desarrollo de una aplicación de autoatención para el registro de ingreso mediante RUT.
     \item La creación de una tabla de ingresos en el servidor de base de datos de Horizon y de las consultas para obtener estadísticas.
-    \item La actualización del proceso de ingreso a biblioteca en P2 (Circulación) y del uso de esos datos en P6 (Acreditación).
+    \item La actualización del proceso de ingreso a biblioteca en \cod{P2} (Circulación) y del uso de esos datos en \cod{P6} (Acreditación).
 \end{itemize}
 
 \paragraph{No incluye:}
@@ -231,7 +231,7 @@ La solución consiste en un tótem ubicado en la entrada de la Biblioteca, en el
 
 \subsubsection{Tecnología}
 \begin{itemize}
-    \item \textbf{Equipo del tótem.} Estructura de pie con pantalla táctil y un computador integrado, conectado a la red interna de la Universidad. Incluye un teclado numérico en pantalla para ingresar el RUT.
+    \item \textbf{Equipo del tótem.} Estructura de pie con pantalla táctil y un computador integrado, conectado a la red interna de la Universidad. Incluye un teclado numérico en pantalla para ingresar el RUT y un lector de código de barras para la credencial universitaria.
     \item \textbf{Aplicación de autoatención.} Aplicación en modo quiosco (pantalla completa, sin acceso a otras funciones del equipo) con una interfaz simple: ingreso del RUT, confirmación visual del registro y vuelta automática a la pantalla inicial.
     \item \textbf{Base de datos de Horizon.} Horizon, de SirsiDynix, es un sistema de gestión bibliotecaria que almacena su información en una base de datos relacional Microsoft SQL Server o Sybase ASE. Esta base de datos puede consultarse directamente con SQL. Varias bibliotecas que usan Horizon lo hacen para obtener reportes y estadísticas, y también para autenticar usuarios desde otros sistemas, por ejemplo, consultando las tablas de usuarios (\texttt{borrower}) y de sus identificadores (\texttt{borrower\_barcode}).
     \item \textbf{Tabla de ingresos.} Se crea una tabla nueva (por ejemplo, \texttt{ingreso\_biblioteca}) en una base de datos o esquema propio dentro del mismo servidor de Horizon. Cada registro contiene el identificador del usuario en Horizon (o la marca de invitado), el RUT, la fecha, la hora y la sede.
@@ -264,8 +264,8 @@ El usuario registra su ingreso en el tótem sin intervención del personal. Si e
 En el modelo propuesto, el registro de ingreso a sala deja de ser una tarea del personal del mesón y pasa a ser realizado por el propio usuario a través del tótem. Los cambios son:
 
 \begin{itemize}
-    \item \textbf{P2. Circulación.} El Usuario (E2) entrega su RUT o credencial al tótem en lugar de al funcionario. El sistema consulta sus datos en D3 y escribe el ingreso en el nuevo almacén D8 \textit{Registro de ingresos}. Si el RUT no está registrado, como ocurre con el Invitado o la comunidad externa (E8), el ingreso se marca como ``Invitado'' y se le informa que tiene acceso a los servicios solamente en biblioteca. El usuario recibe una confirmación en pantalla. El ingreso deja de registrarse en D2 como préstamo y devolución de una silla.
-    \item \textbf{P6. Acreditación.} Para el uso en sala, el proceso lee los datos desde D8 y los cruza con D3 para filtrar por carrera. Durante los primeros cinco años, los reportes deben combinar los registros históricos de la silla en D2 con los nuevos registros de D8, hasta que la ventana de cinco años quede cubierta solo por D8.
+    \item \textbf{P2. Circulación.} El Usuario (\cod{E2}) entrega su RUT o credencial al tótem en lugar de al funcionario. El sistema consulta sus datos en \cod{D3} y escribe el ingreso en el nuevo almacén\phantomsection\label{cod:D8} \cod{D8} \textit{Registro de ingresos}. Si el RUT no está registrado, como ocurre con el Invitado o la comunidad externa (\cod{E8}), el ingreso se marca como ``Invitado'' y se le informa que tiene acceso a los servicios solamente en biblioteca. El usuario recibe una confirmación en pantalla. El ingreso deja de registrarse en \cod{D2} como préstamo y devolución de una silla.
+    \item \textbf{P6. Acreditación.} Para el uso en sala, el proceso lee los datos desde \cod{D8} y los cruza con \cod{D3} para filtrar por carrera. Durante los primeros cinco años, los reportes deben combinar los registros históricos de la silla en \cod{D2} con los nuevos registros de \cod{D8}, hasta que la ventana de cinco años quede cubierta solo por \cod{D8}.
 \end{itemize}
 
 En el BPMN, la tarea ``Registrar ingreso'' se traslada del carril del personal de mesón a una tarea ejecutada por el usuario con apoyo del sistema, y el gateway ``¿El usuario está en Horizon?'' pasa a ser evaluado automáticamente por el tótem.
@@ -275,7 +275,7 @@ En el BPMN, la tarea ``Registrar ingreso'' se traslada del carril del personal d
 
 \subsubsection{Requerimientos funcionales}
 \begin{description}
-    \item[RF1.] El tótem debe permitir ingresar el RUT mediante un teclado numérico en pantalla.
+    \item[RF1.] El tótem debe permitir ingresar el RUT mediante un teclado numérico en pantalla o leyendo el código de barras de la credencial universitaria.
     \item[RF2.] El sistema debe validar el RUT ingresado, incluido su dígito verificador, y consultar en la base de datos de Horizon si el usuario está registrado.
     \item[RF3.] El sistema debe registrar cada ingreso en la tabla de ingresos con el identificador del usuario, el RUT, la fecha, la hora y la sede.
     \item[RF4.] El sistema debe registrar el ingreso de usuarios no registrados con la marca ``Invitado''.
@@ -302,13 +302,13 @@ En el BPMN, la tarea ``Registrar ingreso'' se traslada del carril del personal d
         \hline
         \textbf{Almacén} & \textbf{Cambio} & \textbf{Descripción} \\
         \hline
-        D8. Registro de ingresos (nuevo) & Se crea & Tabla propia en el servidor de base de datos de Horizon, con los ingresos a sala (usuario, RUT, fecha, hora y sede). Es escrita por el tótem y leída por acreditación. \\
+        \cod{D8}. Registro de ingresos (nuevo) & Se crea & Tabla propia en el servidor de base de datos de Horizon, con los ingresos a sala (usuario, RUT, fecha, hora y sede). Es escrita por el tótem y leída por acreditación. \\
         \hline
-        D2. Préstamos y transacciones (Horizon) & Se modifica & Deja de recibir los registros de préstamo y devolución de la silla. Conserva los registros históricos, que se siguen usando en acreditación hasta completar la ventana de cinco años. \\
+        \cod{D2}. Préstamos y transacciones (Horizon) & Se modifica & Deja de recibir los registros de préstamo y devolución de la silla. Conserva los registros históricos, que se siguen usando en acreditación hasta completar la ventana de cinco años. \\
         \hline
-        D3. Usuarios y sanciones (Horizon) & Se consulta & El tótem lee los datos del usuario para validar su RUT, y acreditación los cruza con D8 para obtener la carrera. No se modifica. \\
+        \cod{D3}. Usuarios y sanciones (Horizon) & Se consulta & El tótem lee los datos del usuario para validar su RUT, y acreditación los cruza con \cod{D8} para obtener la carrera. No se modifica. \\
         \hline
-        D1, D4, D5, D6 y D7 & Sin cambios & No intervienen en el registro de ingreso a sala. \\
+        \cod{D1}, \cod{D4}, \cod{D5}, \cod{D6} y \cod{D7} & Sin cambios & No intervienen en el registro de ingreso a sala. \\
         \hline
     \end{tabular}
     \caption{Almacenes afectados por la propuesta 2.}
@@ -383,9 +383,9 @@ Las dos propuestas atacan problemas del diagnóstico, cada una en una parte dist
         \hline
         Tecnología & Servidor NAS con contenedores y un fork de BookOrbit (Node.js, Vue y PostgreSQL), publicado mediante proxy inverso con HTTPS. & Tótem con pantalla táctil y aplicación en modo quiosco, conectado a la base de datos de Horizon (SQL Server o Sybase). \\
         \hline
-        Datos & Reemplaza el Drive (D5) por un repositorio con archivos, metadatos, usuarios y registro de consultas. & Crea un almacén nuevo (D8) con los ingresos a sala, separado de las transacciones de circulación (D2). \\
+        Datos & Reemplaza el Drive (\cod{D5}) por un repositorio con archivos, metadatos, usuarios y registro de consultas. & Crea un almacén nuevo (\cod{D8}) con los ingresos a sala, separado de las transacciones de circulación (\cod{D2}). \\
         \hline
-        Procesos & Modifica la publicación del material digitalizado (P1), el acceso al material digital (P2) y el reporte de acreditación (P6). & Modifica el registro de ingreso a sala (P2) y el reporte de acreditación (P6). \\
+        Procesos & Modifica la publicación del material digitalizado (\cod{P1}), el acceso al material digital (\cod{P2}) y el reporte de acreditación (\cod{P6}). & Modifica el registro de ingreso a sala (\cod{P2}) y el reporte de acreditación (\cod{P6}). \\
         \hline
         Personas & Catalogadores, administrador de la plataforma, DSI y usuarios lectores. & Usuarios e invitados, personal de mesón (asistencia), personal de acreditación y DSI. \\
         \hline
@@ -407,21 +407,21 @@ Cada propuesta resuelve un tipo de problema distinto. La propuesta 1 trata el al
         \hline
         \textbf{Elemento} & \textbf{Propuesta 1} & \textbf{Propuesta 2} \\
         \hline
-        P1. Catalogación & Se modifica: el material se publica en el repositorio y su enlace se registra en Horizon. & Sin cambios. \\
+        \cod{P1}. Catalogación & Se modifica: el material se publica en el repositorio y su enlace se registra en Horizon. & Sin cambios. \\
         \hline
-        P2. Circulación & Se modifica: el acceso al material digital requiere autenticación y queda registrado. & Se modifica: el ingreso a sala lo registra el usuario en el tótem. \\
+        \cod{P2}. Circulación & Se modifica: el acceso al material digital requiere autenticación y queda registrado. & Se modifica: el ingreso a sala lo registra el usuario en el tótem. \\
         \hline
-        P6. Acreditación & Incorpora el uso de libros digitalizados, leído desde D5. & Obtiene el uso en sala desde D8, cruzado con D3. \\
+        \cod{P6}. Acreditación & Incorpora el uso de libros digitalizados, leído desde \cod{D5}. & Obtiene el uso en sala desde \cod{D8}, cruzado con \cod{D3}. \\
         \hline
-        D1. Catálogo e ítems & Se modifica (enlaces de los registros MARC). & Sin cambios. \\
+        \cod{D1}. Catálogo e ítems & Se modifica (enlaces de los registros MARC). & Sin cambios. \\
         \hline
-        D2. Préstamos y transacciones & Sin cambios. & Se modifica: deja de recibir el préstamo de la silla. \\
+        \cod{D2}. Préstamos y transacciones & Sin cambios. & Se modifica: deja de recibir el préstamo de la silla. \\
         \hline
-        D3. Usuarios y sanciones & Sin cambios. & Se consulta (solo lectura). \\
+        \cod{D3}. Usuarios y sanciones & Sin cambios. & Se consulta (solo lectura). \\
         \hline
-        D5. Libros digitalizados & Se reemplaza por el repositorio. & Sin cambios. \\
+        \cod{D5}. Libros digitalizados & Se reemplaza por el repositorio. & Sin cambios. \\
         \hline
-        D8. Registro de ingresos & No aplica. & Se crea. \\
+        \cod{D8}. Registro de ingresos & No aplica. & Se crea. \\
         \hline
         Integración con Horizon & Indirecta: solo mediante el enlace en la ficha MARC. & Directa: lectura de la base de datos de usuarios. \\
         \hline
@@ -430,7 +430,7 @@ Cada propuesta resuelve un tipo de problema distinto. La propuesta 1 trata el al
     \label{tab:comp-impacto}
 \end{table}
 
-Las dos propuestas coinciden en P6 (Acreditación). Hoy el reporte de acreditación tiene dos vacíos: no considera el uso del material digitalizado, porque el Drive no lo registra, y subestima el uso en sala, porque el registro de ingreso es opcional. La propuesta 1 cubre el primero y la propuesta 2 el segundo, así que se complementan: para que la información que reciben las carreras quede completa se necesitan ambas.
+Las dos propuestas coinciden en \cod{P6} (Acreditación). Hoy el reporte de acreditación tiene dos vacíos: no considera el uso del material digitalizado, porque el Drive no lo registra, y subestima el uso en sala, porque el registro de ingreso es opcional. La propuesta 1 cubre el primero y la propuesta 2 el segundo, así que se complementan: para que la información que reciben las carreras quede completa se necesitan ambas.
 
 \subsection{Comparación de factibilidad}
 
