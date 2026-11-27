@@ -1,0 +1,457 @@
+\chapter{Desarrollo de propuestas técnicas}
+
+
+\section{Propuesta 1: Repositorio digital institucional para libros digitalizados}
+
+\subsection{Problema y diagnóstico}
+La Biblioteca Central digitaliza libros físicos priorizando la bibliografía básica y complementaria de las carreras con estudiantes en situación de discapacidad. Los archivos resultantes, junto con tesis, mapas y fotografías digitales, se almacenan actualmente en un Drive (\cod{D5}). Para cada libro digitalizado se crea en Horizon un registro MARC sin existencia física, desde el cual se enlaza el archivo.
+
+La situación actual presenta estos problemas:
+
+\begin{itemize}
+    \item \textbf{Ausencia de estadísticas de uso.} El Drive no permite visualizar cuántas veces ni por quién se consulta cada libro digitalizado. Por eso ese material queda fuera de los reportes de acreditación (\cod{P6}), que piden información sobre el uso de la bibliografía de los programas.
+    \item \textbf{Almacenamiento no especializado.} El Drive es un repositorio de archivos de propósito general: no ofrece catálogo, búsqueda por metadatos, organización por carrera ni lector integrado.
+    \item \textbf{Control de acceso limitado.} El Drive solo restringe el acceso a cuentas con correo institucional: cualquier persona con el enlace y una cuenta de la Universidad puede abrir o descargar el archivo, y no queda registro de quién lo hizo. Esto importa porque la digitalización se apoya en un vacío legal en materia de derechos de autor.
+    \item \textbf{Dependencia de una cuenta de terceros.} El material queda alojado en un servicio externo, fuera del control directo de la Biblioteca.
+\end{itemize}
+
+\subsection{Objetivos}
+
+\paragraph{Objetivo general.} Implementar un repositorio digital institucional para los libros digitalizados de la Biblioteca Central, alojado en infraestructura propia, que permita gestionar, consultar y medir el uso de este material.
+
+\paragraph{Objetivos específicos.}
+\begin{enumerate}
+    \item Migrar los archivos del Drive de libros digitalizados a un servidor NAS administrado por la Universidad.
+    \item Implementar sobre ese servidor la plataforma de biblioteca digital BookOrbit, configurada al idioma y a las necesidades de la Biblioteca.
+    \item Restringir el acceso al material a usuarios autenticados de la comunidad universitaria.
+    \item Generar estadísticas de uso de los libros digitalizados que puedan incorporarse a los reportes de acreditación.
+\end{enumerate}
+
+\subsection{Alcance}
+
+\paragraph{Incluye:}
+\begin{itemize}
+    \item Los libros digitalizados por la Biblioteca y el resto del material actualmente almacenado en \cod{D5} (tesis, mapas y fotografías).
+    \item La adquisición y configuración del servidor NAS, la instalación de la plataforma y la migración de los archivos existentes.
+    \item La configuración de la plataforma: traducción al español, desactivación de funciones no pertinentes.
+    \item La actualización de los procesos \cod{P1} (Catalogación y procesamiento técnico), \cod{P2} (Circulación) y \cod{P6} (Acreditación) en lo que respecta al material digitalizado.
+\end{itemize}
+
+\paragraph{No incluye:}
+\begin{itemize}
+    \item Los libros digitales comprados en plataformas externas, que se siguen registrando en Horizon mediante su ficha y URL.
+    \item El reemplazo de Horizon como sistema de gestión bibliotecaria.
+    \item La resolución de los aspectos legales de derechos de autor asociados a la digitalización, que deben abordarse por la vía institucional correspondiente.
+    \item Los procesos de descarte, inventario y colecciones móviles, que no consideran material digital.
+\end{itemize}
+
+\subsection{Descripción de la solución}
+La solución reemplaza el almacén \cod{D5} por un repositorio digital compuesto por un servidor NAS y una instancia de BookOrbit. Sus componentes son los siguientes.
+
+\subsubsection{Tecnología}
+\begin{itemize}
+    \item \textbf{Servidor NAS.} Equipo de almacenamiento en red con soporte para contenedores Docker (por ejemplo, Synology o TrueNAS), configurado con redundancia de discos y respaldos periódicos. Almacena los archivos digitalizados y ejecuta la plataforma.
+    \item \textbf{BookOrbit.} Plataforma de código abierto y autoalojada para la gestión y lectura de bibliotecas digitales, distribuida bajo licencia GNU AGPL v3.0. Ofrece un lector web para PDF y otros formatos, organización en bibliotecas y colecciones, búsqueda, metadatos automáticos, gestión de múltiples usuarios con permisos y estadísticas de lectura. Se ejecuta como un contenedor (backend Node.js/NestJS y frontend Vue) junto a una base de datos PostgreSQL.
+    \item \textbf{Fork institucional.} Copia propia del repositorio de BookOrbit, publicada en un repositorio público (por ejemplo, GitHub), porque la licencia AGPL obliga a ofrecer el código modificado a quienes usan la plataforma por la red. Sobre ella la cual se realizan las adaptaciones: interfaz en español, imagen de la Biblioteca, desactivación de funciones orientadas al uso personal (sincronización con lectores Kobo, Kindle y servicios externos de lectura).
+    \item \textbf{Acceso.} La plataforma se publica en la red universitaria mediante un proxy inverso con HTTPS. La autenticación puede realizarse con cuentas locales o, preferentemente, mediante el inicio de sesión institucional por OIDC, sujeto a la disponibilidad de un proveedor compatible en la Universidad.
+\end{itemize}
+
+\subsubsection{Datos}
+Los archivos digitalizados se almacenan en el volumen de datos del NAS, organizados en bibliotecas separadas (libros digitalizados, tesis, mapas y fotografías). La base de datos de BookOrbit registra los metadatos de cada título, los usuarios, sus permisos y su actividad de lectura. Cada título tiene un enlace estable que se registra en su ficha MARC en Horizon.
+
+\subsubsection{Procesos}
+El flujo de digitalización se mantiene, pero los archivos escaneados se depositan en una carpeta de entrada del NAS (\textit{Book Dock}), donde se revisan sus metadatos antes de publicarlos. Los usuarios acceden a los libros desde el catálogo de Horizon o directamente desde la plataforma. La Biblioteca obtiene desde el repositorio las estadísticas de uso para incorporarlas a los reportes de acreditación.
+
+\subsubsection{Personas}
+\begin{itemize}
+    \item \textbf{Personal de procesos técnicos y catalogación:} digitaliza, revisa y publica el material, y registra el enlace en Horizon.
+    \item \textbf{Administrador de la plataforma (Biblioteca):} gestiona usuarios, permisos, bibliotecas y colecciones, y obtiene las estadísticas.
+    \item \textbf{DSI:} administra el servidor, la red, los respaldos, las actualizaciones y la integración con la autenticación institucional.
+    \item \textbf{Usuarios de la comunidad universitaria:} consultan y leen el material desde cualquier dispositivo.
+\end{itemize}
+
+\subsection{Modelo propuesto (TO-BE)}
+En el modelo propuesto, el almacén \cod{D5} \textit{Drive de libros digitalizados} se reemplaza por \textit{D5 Repositorio digital (NAS + BookOrbit)}. Los cambios respecto del modelo actual se concentran en tres procesos:
+
+\begin{itemize}
+    \item \textbf{P1. Catalogación y procesamiento técnico.} Tras escanear el libro, el archivo se deposita en la carpeta de entrada del repositorio. El catalogador revisa y completa los metadatos, publica el título en la biblioteca correspondiente y lo asigna a las colecciones de la carrera. Luego crea en Horizon (\cod{D1}) el registro MARC sin existencia física, ahora con el enlace estable al título en el repositorio.
+    \item \textbf{P2. Circulación.} El Usuario (\cod{E2}) accede al libro digital desde el enlace del catálogo o desde la plataforma. El repositorio valida su identidad antes de permitir la lectura y registra cada consulta. Ya no hace falta compartir un enlace del Drive.
+    \item \textbf{P6. Acreditación.} Además de los préstamos y el uso en sala registrados en Horizon (\cod{D2}), el proceso lee desde \cod{D5} las estadísticas de uso de los libros digitalizados de la bibliografía del programa, de modo que el reporte considere también el material digital.
+\end{itemize}
+
+\subsection{Requerimientos}
+
+\subsubsection{Requerimientos funcionales}
+\begin{description}
+    \item[RF1.] El sistema debe permitir cargar archivos digitalizados, de forma individual o mediante una carpeta de entrada, y revisar sus metadatos antes de publicarlos.
+    \item[RF2.] El sistema debe permitir organizar el material en bibliotecas (libros, tesis, mapas, fotografías) y en colecciones por carrera o tipo de bibliografía.
+    \item[RF3.] El sistema debe permitir buscar títulos por autor, título y otros metadatos.
+    \item[RF4.] El sistema debe permitir leer los documentos en el navegador, sin necesidad de descargarlos.
+    \item[RF5.] El sistema debe exigir autenticación para acceder al material y permitir asignar permisos por usuario o grupo.
+    \item[RF6.] El sistema debe registrar las consultas a cada título.
+    \item[RF7.] El sistema debe permitir exportar estadísticas de uso por título y período, en un formato compatible con Excel.
+    \item[RF8.] El sistema debe proporcionar un enlace estable por título para registrarlo en Horizon.
+\end{description}
+
+\subsubsection{Requerimientos no funcionales}
+\begin{description}
+    \item[RNF1. Idioma.] La interfaz debe estar en español.
+    \item[RNF2. Seguridad.] El acceso debe realizarse mediante HTTPS y el registro público de usuarios debe permanecer deshabilitado.
+    \item[RNF3. Disponibilidad y respaldo.] El almacenamiento debe contar con redundancia de discos y respaldos periódicos de los archivos y de la base de datos.
+    \item[RNF4. Accesibilidad.] La plataforma debe poder utilizarse desde computadores y dispositivos móviles.
+    \item[RNF5. Licenciamiento.] El código del fork debe publicarse de acuerdo con la licencia AGPL v3.0.
+    \item[RNF6. Mantenibilidad.] Las modificaciones del fork deben mantenerse acotadas y documentadas para facilitar la incorporación de actualizaciones del proyecto original.
+\end{description}
+
+\subsection{Datos y almacenes afectados}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3cm}|p{2.6cm}|p{8cm}|}
+        \hline
+        \textbf{Almacén} & \textbf{Cambio} & \textbf{Descripción} \\
+        \hline
+        \cod{D5}. Drive de libros digitalizados & Se reemplaza & Pasa a ser \textit{D5. Repositorio digital (NAS + BookOrbit)}. Contiene los archivos, sus metadatos, los usuarios con acceso y el registro de consultas. Los archivos actuales se migran a este almacén. \\
+        \hline
+        \cod{D1}. Catálogo e ítems (Horizon) & Se modifica & Los registros MARC de los libros digitalizados enlazan al título en el repositorio en lugar de al archivo del Drive. \\
+        \hline
+        \cod{D3}. Usuarios y sanciones (Horizon) & Sin cambios & El repositorio gestiona sus propios usuarios. Si se integra la autenticación institucional, ambos sistemas comparten la misma fuente de identidad, sin modificar \cod{D3}. \\
+        \hline
+        \cod{D2}, \cod{D4}, \cod{D6} y \cod{D7} & Sin cambios & No intervienen en la gestión del material digitalizado. \\
+        \hline
+    \end{tabular}
+    \caption{Almacenes afectados por la propuesta 1.}
+    \label{tab:almacenes-p1}
+\end{table}
+
+La propuesta agrega un flujo de datos de \cod{D5} a \cod{P6} con las estadísticas de uso de los libros digitalizados, que hoy no existe porque el Drive no genera esa información.
+
+\subsection{Factibilidad}
+
+\paragraph{Factibilidad técnica.} BookOrbit tiene requisitos de hardware bajos: un mínimo de 1~vCPU y 512~MB de RAM, y se recomiendan 2~vCPU y entre 1 y 2~GB, además del espacio de la biblioteca más un 25\,\% para portadas y conversiones. Esto es compatible con un NAS de gama media. Existen guías de instalación para los NAS más usados (Synology y TrueNAS). Las adaptaciones con un fork requieren conocimientos de Node.js, TypeScript y Vue. El principal aspecto por validar es la integración con la autenticación institucional, que depende de que la Universidad disponga de un proveedor OIDC.
+
+\paragraph{Factibilidad operativa.} La digitalización se sigue haciendo igual; solo cambia el lugar donde se guardan los archivos. La plataforma requiere una capacitación breve del personal que publica el material y de quien administra los usuarios. La operación del servidor debe acordarse con la DSI.
+
+\paragraph{Factibilidad económica.} El software no tiene costo de licencia: no existen versiones de pago ni límites de usuarios. El costo se concentra en la adquisición del NAS y sus discos, más las horas de configuración, migración y desarrollo del fork. Estos montos deben cotizarse según el volumen de material digitalizado.
+
+\subsection{Beneficios}
+
+\begin{itemize}
+    \item Saber cuánto se usan los libros digitalizados, dato que hoy no existe.
+    \item Incorporar el material digital a los reportes de acreditación.
+    \item Controlar el acceso al material con cuentas de usuario, en lugar de enlaces compartidos.
+    \item Mantener el material en infraestructura institucional, sin depender de una cuenta de terceros.
+    \item Mejorar la experiencia de los usuarios con búsqueda y lectura desde cualquier dispositivo.
+\end{itemize}
+
+\subsection{Riesgos y plan de implementación}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.5cm}|p{9.5cm}|}
+        \hline
+        \textbf{Riesgo} & \textbf{Mitigación} \\
+        \hline
+        Pérdida de los archivos & Redundancia de discos en el NAS y respaldos periódicos de los archivos y de la base de datos, con copia fuera del equipo. \\
+        \hline
+        Derechos de autor del material digitalizado & Mantener el acceso restringido a usuarios autenticados de la comunidad universitaria; nunca publicar el material abiertamente. \\
+        \hline
+        Falta de integración con la autenticación institucional & Coordinar con la DSI desde el inicio; como alternativa, crear cuentas locales para los usuarios con mayor demanda. \\
+        \hline
+        Estadísticas insuficientes para administración & Las estadísticas de BookOrbit están orientadas al lector individual; el fork debe incorporar la exportación agregada por título y período. \\
+        \hline
+        Mantenimiento del fork & Limitar las modificaciones, documentarlas y actualizar periódicamente desde el proyecto original. \\
+        \hline
+        Continuidad del proyecto BookOrbit & Al ser de código abierto, la Biblioteca conserva el código y los datos aunque el proyecto se discontinúe. \\
+        \hline
+    \end{tabular}
+    \caption{Riesgos de la propuesta 1 y su mitigación.}
+    \label{tab:riesgos-p1}
+\end{table}
+
+\paragraph{Plan de implementación.}
+\begin{enumerate}
+    \item \textbf{Levantamiento y diseño.} Cuantificar el volumen del material en el Drive, definir la estructura de bibliotecas y colecciones, y acordar con la DSI la red, la autenticación y los respaldos.
+    \item \textbf{Adquisición e instalación.} Adquirir el NAS, configurar el almacenamiento y los respaldos, e instalar BookOrbit y PostgreSQL en contenedores.
+    \item \textbf{Desarrollo del fork.} Desactivar las funciones no pertinentes e implementar la exportación de estadísticas.
+    \item \textbf{Piloto.} Cargar la bibliografía digitalizada de una carrera, enlazarla en Horizon y probar el acceso con un grupo de usuarios.
+    \item \textbf{Migración.} Trasladar el resto del material desde el Drive y actualizar los enlaces en Horizon.
+    \item \textbf{Capacitación y puesta en marcha.} Capacitar al personal, actualizar el procedimiento de digitalización y dejar el Drive solo como respaldo temporal.
+    \item \textbf{Seguimiento.} Medir los indicadores e incorporar las estadísticas en los reportes de acreditación siguientes.
+\end{enumerate}
+
+
+\section{Propuesta 2: Tótem de autoatención para el registro de ingreso a la Biblioteca Central UMAG}
+
+\subsection{Problema y diagnóstico}
+Hoy el ingreso de los usuarios a la sala de la Biblioteca Central se registra en el mesón de circulación (\cod{P2}). El funcionario solicita el RUT del usuario y lo registra en Horizon como el préstamo y la devolución inmediata de un ``puesto de estudio'' (una silla). Este registro queda en el almacén de préstamos y transacciones (\cod{D2}) y es la fuente de las estadísticas de uso de la biblioteca que solicitan los jefes de carrera para los reportes de acreditación (\cod{P6}).
+
+Este procedimiento tiene varios problemas:
+
+\begin{itemize}
+    \item \textbf{Lentitud en horas de alta afluencia.} Cada ingreso requiere que el funcionario reciba el RUT, registre el préstamo de la silla y luego su devolución. Cuando hay fila, la atención se hace lenta.
+    \item \textbf{Registro incompleto.} El registro de ingreso es actualmente opcional, por lo que no todas las visitas quedan registradas. Por eso las estadísticas de uso en sala que se entregan para acreditación quedan por debajo del uso real.
+    \item \textbf{Uso de un recurso improvisado.} El ingreso se modela como el préstamo de un ítem ficticio, lo que mezcla las visitas con las transacciones de circulación y dificulta separarlas al elaborar estadísticas.
+    \item \textbf{Carga sobre el mesón de atención.} El tiempo que el personal dedica a registrar ingresos se resta de otras tareas, como préstamos, devoluciones y orientación a los usuarios.
+\end{itemize}
+
+\subsection{Objetivos}
+
+\paragraph{Objetivo general.} Implementar un tótem de autoatención en la entrada de la Biblioteca Central que permita a los usuarios registrar su ingreso a la sala por sí mismos, y que guarde esos ingresos en la base de datos de Horizon.
+
+\paragraph{Objetivos específicos.}
+\begin{enumerate}
+    \item Reducir el tiempo de registro de ingreso por usuario y eliminar las filas en el mesón de atención por este motivo.
+    \item Aumentar la proporción de visitas registradas, de modo que las estadísticas de uso en sala reflejen el uso real.
+    \item Liberar al personal del mesón de la tarea de registrar ingresos.
+    \item Registrar los ingresos como un dato propio, separado de las transacciones de circulación, pero vinculado a los usuarios de Horizon.
+    \item Facilitar la obtención de estadísticas de uso de la biblioteca por período, tipo de usuario y carrera para los reportes de acreditación.
+\end{enumerate}
+
+\subsection{Alcance}
+
+\paragraph{Incluye:}
+\begin{itemize}
+    \item La instalación de un tótem en la entrada de la Biblioteca Central, con su equipo, su software y su conexión a la red.
+    \item El desarrollo de una aplicación de autoatención para el registro de ingreso mediante RUT.
+    \item La creación de una tabla de ingresos en el servidor de base de datos de Horizon y de las consultas para obtener estadísticas.
+    \item La actualización del proceso de ingreso a biblioteca en \cod{P2} (Circulación) y del uso de esos datos en \cod{P6} (Acreditación).
+\end{itemize}
+
+\paragraph{No incluye:}
+\begin{itemize}
+    \item El autopréstamo o la autodevolución de libros y otros ítems, que siguen realizándose en el mesón.
+    \item La modificación de las tablas propias de Horizon o de su lógica de circulación.
+    \item El control físico de acceso (torniquetes o puertas automáticas) y el registro de salida de los usuarios.
+    \item La instalación en otras sedes, que podría evaluarse después de la puesta en marcha.
+\end{itemize}
+
+\subsection{Descripción de la solución}
+La solución consiste en un tótem ubicado en la entrada de la Biblioteca, en el que el usuario ingresa su RUT. La aplicación del tótem consulta directamente la base de datos de Horizon para validar al usuario y registra el ingreso en una tabla creada para este fin en el mismo servidor. Sus componentes son los siguientes.
+
+\subsubsection{Tecnología}
+\begin{itemize}
+    \item \textbf{Equipo del tótem.} Estructura de pie con pantalla táctil y un computador integrado, conectado a la red interna de la Universidad. Incluye un teclado numérico en pantalla para ingresar el RUT y un lector de código de barras para la credencial universitaria.
+    \item \textbf{Aplicación de autoatención.} Aplicación en modo quiosco (pantalla completa, sin acceso a otras funciones del equipo) con una interfaz simple: ingreso del RUT, confirmación visual del registro y vuelta automática a la pantalla inicial.
+    \item \textbf{Base de datos de Horizon.} Horizon, de SirsiDynix, es un sistema de gestión bibliotecaria que almacena su información en una base de datos relacional Microsoft SQL Server o Sybase ASE. Esta base de datos puede consultarse directamente con SQL. Varias bibliotecas que usan Horizon lo hacen para obtener reportes y estadísticas, y también para autenticar usuarios desde otros sistemas, por ejemplo, consultando las tablas de usuarios (\texttt{borrower}) y de sus identificadores (\texttt{borrower\_barcode}).
+    \item \textbf{Tabla de ingresos.} Se crea una tabla nueva (por ejemplo, \texttt{ingreso\_biblioteca}) en una base de datos o esquema propio dentro del mismo servidor de Horizon. Cada registro contiene el identificador del usuario en Horizon (o la marca de invitado), el RUT, la fecha, la hora y la sede.
+    \item \textbf{Usuario de base de datos dedicado.} La aplicación se conecta con un usuario de base de datos con permisos mínimos: solo lectura sobre las tablas de usuarios de Horizon y escritura únicamente sobre la tabla de ingresos.
+\end{itemize}
+
+\paragraph{Justificación del diseño.} Se descartó escribir los ingresos directamente en las tablas de circulación de Horizon, simulando el préstamo de la silla, por tres razones:
+\begin{itemize}
+    \item La base de datos de Horizon es compleja (cientos de tablas y vistas) y usa convenciones propias, como fechas almacenadas como números enteros. Escribir directamente en sus tablas omite las validaciones y la lógica que la aplicación de Horizon ejecuta en cada préstamo, lo que puede generar registros inconsistentes.
+    \item Una escritura directa en tablas del proveedor puede quedar fuera del soporte de SirsiDynix y verse afectada por futuras actualizaciones.
+    \item Mantener los ingresos en una tabla propia elimina el uso improvisado de la silla como ítem de préstamo y separa las visitas de las transacciones de circulación.
+\end{itemize}
+Como alternativas de integración, Horizon dispone de un módulo SIP2 (\textit{SIP2 Responder}), el protocolo estándar para equipos de autoatención en bibliotecas, y de Web Services. Ambos permitirían registrar los ingresos a través de la lógica de Horizon, pero requieren licencias adicionales. La consulta directa a la base de datos con una tabla propia no necesita esos módulos.
+
+\subsubsection{Datos}
+Por cada ingreso se registran el identificador del usuario, el RUT, la fecha, la hora y la sede. Al estar en el mismo servidor que Horizon, la tabla de ingresos puede relacionarse mediante consultas SQL con los datos del usuario (tipo de usuario y carrera, cargados por la DSI), que es la información que se requiere para las estadísticas de acreditación. Cuando el RUT no está registrado en Horizon, el ingreso se marca como ``Invitado'', igual que en el procedimiento actual.
+
+\subsubsection{Procesos}
+El usuario registra su ingreso en el tótem sin intervención del personal. Si el usuario no está registrado, el tótem le indica que su acceso corresponde al perfil de invitado y registra el ingreso como tal. El mesón de atención solo interviene ante errores o consultas. Para los reportes de acreditación, las estadísticas de uso en sala se obtienen mediante consultas sobre la tabla de ingresos.
+
+\subsubsection{Personas}
+\begin{itemize}
+    \item \textbf{Usuarios e invitados:} registran su propio ingreso.
+    \item \textbf{Personal del mesón de circulación:} deja de registrar ingresos y solo asiste a quienes tienen problemas con el tótem.
+    \item \textbf{Personal que elabora los reportes de acreditación:} obtiene las estadísticas de uso en sala desde las consultas preparadas sobre la tabla de ingresos.
+    \item \textbf{DSI:} instala y mantiene el equipo y la red, crea la tabla y el usuario de base de datos, y administra los respaldos.
+\end{itemize}
+
+\subsection{Modelo propuesto (TO-BE)}
+En el modelo propuesto, el registro de ingreso a sala deja de ser una tarea del personal del mesón y pasa a ser realizado por el propio usuario a través del tótem. Los cambios son:
+
+\begin{itemize}
+    \item \textbf{P2. Circulación.} El Usuario (\cod{E2}) entrega su RUT o credencial al tótem en lugar de al funcionario. El sistema consulta sus datos en \cod{D3} y escribe el ingreso en el nuevo almacén\phantomsection\label{cod:D8} \cod{D8} \textit{Registro de ingresos}. Si el RUT no está registrado, como ocurre con el Invitado o la comunidad externa (\cod{E8}), el ingreso se marca como ``Invitado'' y se le informa que tiene acceso a los servicios solamente en biblioteca. El usuario recibe una confirmación en pantalla. El ingreso deja de registrarse en \cod{D2} como préstamo y devolución de una silla.
+    \item \textbf{P6. Acreditación.} Para el uso en sala, el proceso lee los datos desde \cod{D8} y los cruza con \cod{D3} para filtrar por carrera. Durante los primeros cinco años, los reportes deben combinar los registros históricos de la silla en \cod{D2} con los nuevos registros de \cod{D8}, hasta que la ventana de cinco años quede cubierta solo por \cod{D8}.
+\end{itemize}
+
+En el BPMN, la tarea ``Registrar ingreso'' se traslada del carril del personal de mesón a una tarea ejecutada por el usuario con apoyo del sistema, y el gateway ``¿El usuario está en Horizon?'' pasa a ser evaluado automáticamente por el tótem.
+
+
+\subsection{Requerimientos}
+
+\subsubsection{Requerimientos funcionales}
+\begin{description}
+    \item[RF1.] El tótem debe permitir ingresar el RUT mediante un teclado numérico en pantalla o leyendo el código de barras de la credencial universitaria.
+    \item[RF2.] El sistema debe validar el RUT ingresado, incluido su dígito verificador, y consultar en la base de datos de Horizon si el usuario está registrado.
+    \item[RF3.] El sistema debe registrar cada ingreso en la tabla de ingresos con el identificador del usuario, el RUT, la fecha, la hora y la sede.
+    \item[RF4.] El sistema debe registrar el ingreso de usuarios no registrados con la marca ``Invitado''.
+    \item[RF5.] El tótem debe mostrar una confirmación del registro y volver automáticamente a la pantalla inicial.
+    \item[RF6.] El sistema debe disponer de consultas que entreguen las estadísticas de ingreso por período, tipo de usuario y carrera, exportables a Excel.
+\end{description}
+
+\subsubsection{Requerimientos no funcionales}
+\begin{description}
+    \item[RNF1. Rapidez.] El registro de un ingreso debe completarse en pocos segundos, de forma que no se generen filas.
+    \item[RNF2. Usabilidad.] La interfaz debe ser comprensible sin instrucciones y estar en español.
+    \item[RNF3. Accesibilidad.] La altura y el diseño del tótem deben permitir su uso por personas en silla de ruedas, y la interfaz debe ofrecer textos de tamaño adecuado y buen contraste.
+    \item[RNF4. Integridad de Horizon.] La aplicación no debe modificar las tablas propias de Horizon; su usuario de base de datos solo puede leer las tablas de usuarios y escribir en la tabla de ingresos.
+    \item[RNF5. Seguridad.] El equipo debe funcionar en modo quiosco, sin permitir el acceso al sistema operativo, y la conexión con la base de datos debe realizarse por la red interna.
+    \item[RNF6. Privacidad.] La pantalla no debe mostrar datos personales del usuario más allá de su nombre o un saludo, y los datos deben tratarse según la normativa vigente de protección de datos personales.
+    \item[RNF7. Continuidad.] Ante una falla de conexión, el tótem debe almacenar los ingresos localmente y enviarlos cuando se restablezca la comunicación.
+\end{description}
+
+\subsection{Datos y almacenes afectados}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{3cm}|p{2.6cm}|p{8cm}|}
+        \hline
+        \textbf{Almacén} & \textbf{Cambio} & \textbf{Descripción} \\
+        \hline
+        \cod{D8}. Registro de ingresos (nuevo) & Se crea & Tabla propia en el servidor de base de datos de Horizon, con los ingresos a sala (usuario, RUT, fecha, hora y sede). Es escrita por el tótem y leída por acreditación. \\
+        \hline
+        \cod{D2}. Préstamos y transacciones (Horizon) & Se modifica & Deja de recibir los registros de préstamo y devolución de la silla. Conserva los registros históricos, que se siguen usando en acreditación hasta completar la ventana de cinco años. \\
+        \hline
+        \cod{D3}. Usuarios y sanciones (Horizon) & Se consulta & El tótem lee los datos del usuario para validar su RUT, y acreditación los cruza con \cod{D8} para obtener la carrera. No se modifica. \\
+        \hline
+        \cod{D1}, \cod{D4}, \cod{D5}, \cod{D6} y \cod{D7} & Sin cambios & No intervienen en el registro de ingreso a sala. \\
+        \hline
+    \end{tabular}
+    \caption{Almacenes afectados por la propuesta 2.}
+    \label{tab:almacenes-p2}
+\end{table}
+
+\subsection{Factibilidad}
+
+\paragraph{Factibilidad técnica.} La solución utiliza componentes de uso común: un equipo de autoatención con pantalla táctil y una aplicación de quiosco. La consulta directa a la base de datos de Horizon con SQL es una práctica documentada entre bibliotecas que usan este sistema, y la tabla de ingresos no requiere modificar Horizon. Se debe confirmar con la DSI el motor de base de datos utilizado (SQL Server o Sybase), en qué campo se almacena el RUT de los usuarios y si la carrera está disponible en los datos que carga la DSI.
+
+\paragraph{Factibilidad operativa.} Para los usuarios casi no hay cambio: siguen identificándose con su RUT, ahora en el tótem. Para el personal, la tarea de registro desaparece del mesón. Se requiere una breve etapa de difusión y acompañamiento para que los usuarios adopten el tótem, y acordar con la DSI la instalación, los permisos de base de datos y el soporte del equipo.
+
+\paragraph{Factibilidad económica.} El costo se concentra en la adquisición del equipo (estructura, pantalla táctil, computador y lector de código de barras) y en el desarrollo de la aplicación, que puede realizarse con herramientas de uso libre. Al trabajar sobre la base de datos existente, no se requiere adquirir módulos adicionales de Horizon. Estos montos deben cotizarse; como contrapartida, se debe considerar el tiempo de personal que se libera en el mesón.
+
+\subsection{Beneficios}
+
+
+\begin{itemize}
+    \item Eliminar las filas en el mesón asociadas al registro de ingreso.
+    \item Disponer de estadísticas de uso en sala más completas y confiables para los reportes de acreditación.
+    \item Separar las visitas de las transacciones de circulación, eliminando el uso de la silla como ítem ficticio.
+    \item Liberar tiempo del personal del mesón para la atención de los usuarios.
+    \item Registrar de forma sistemática las visitas de invitados y de la comunidad externa.
+\end{itemize}
+
+\subsection{Riesgos y plan de implementación}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.5cm}|p{9.5cm}|}
+        \hline
+        \textbf{Riesgo} & \textbf{Mitigación} \\
+        \hline
+        Afectar la base de datos de Horizon & Usuario de base de datos con permisos mínimos, sin escritura sobre tablas de Horizon; pruebas en un ambiente de pruebas y respaldo previo a la puesta en marcha. \\
+        \hline
+        Desconocimiento del esquema de Horizon & Revisar con la DSI las tablas y campos de usuarios antes de desarrollar, y no suponer nombres de tablas o columnas sin verificarlos. \\
+        \hline
+        Cambios en el esquema por actualizaciones de Horizon & Concentrar las consultas a Horizon en una vista o capa de acceso única, fácil de ajustar. \\
+        \hline
+        Baja adopción por parte de los usuarios & Ubicar el tótem en el acceso, señalizarlo y acompañar a los usuarios durante las primeras semanas. Definir si el registro pasa a ser obligatorio. \\
+        \hline
+        Falla del equipo o de la red & Almacenamiento local de los ingresos y sincronización posterior; mantener el registro en el mesón como respaldo. \\
+        \hline
+    \end{tabular}
+    \caption{Riesgos de la propuesta 2 y su mitigación.}
+    \label{tab:riesgos-p2}
+\end{table}
+
+\paragraph{Plan de implementación.}
+\begin{enumerate}
+    \item \textbf{Levantamiento técnico.} Confirmar con la DSI el motor de base de datos, las tablas y campos donde se almacenan el RUT y la carrera de los usuarios, y la conectividad en la entrada de la Biblioteca. Medir el tiempo actual de registro y el número de visitas.
+    \item \textbf{Diseño.} Definir la estructura de la tabla de ingresos, los permisos del usuario de base de datos, la interfaz del tótem y las consultas de estadísticas.
+    \item \textbf{Adquisición.} Cotizar y adquirir el equipo del tótem y el lector de código de barras.
+    \item \textbf{Desarrollo y pruebas.} Crear la tabla en un ambiente de pruebas, desarrollar la aplicación de quiosco y validar las consultas a Horizon.
+    \item \textbf{Piloto.} Operar el tótem en paralelo con el registro en el mesón durante algunas semanas, y comparar los resultados.
+    \item \textbf{Puesta en marcha.} Instalar definitivamente el tótem, informar a los usuarios y retirar el registro de ingresos del mesón.
+    \item \textbf{Seguimiento.} Medir los indicadores e incorporar los nuevos datos en los reportes de acreditación.
+\end{enumerate}
+
+\section{Comparación de propuestas}
+
+Las dos propuestas atacan problemas del diagnóstico, cada una en una parte distinta del sistema de información. Se comparan por componentes, por su efecto en los procesos y almacenes actuales y por factibilidad.
+
+\subsection{Comparación según los componentes del sistema de información}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{2.4cm}|p{5.9cm}|p{5.9cm}|}
+        \hline
+        \textbf{Componente} & \textbf{Propuesta 1: Repositorio digital} & \textbf{Propuesta 2: Tótem de ingreso} \\
+        \hline
+        Tecnología & Servidor NAS con contenedores y un fork de BookOrbit (Node.js, Vue y PostgreSQL), publicado mediante proxy inverso con HTTPS. & Tótem con pantalla táctil y aplicación en modo quiosco, conectado a la base de datos de Horizon (SQL Server o Sybase). \\
+        \hline
+        Datos & Reemplaza el Drive (\cod{D5}) por un repositorio con archivos, metadatos, usuarios y registro de consultas. & Crea un almacén nuevo (\cod{D8}) con los ingresos a sala, separado de las transacciones de circulación (\cod{D2}). \\
+        \hline
+        Procesos & Modifica la publicación del material digitalizado (\cod{P1}), el acceso al material digital (\cod{P2}) y el reporte de acreditación (\cod{P6}). & Modifica el registro de ingreso a sala (\cod{P2}) y el reporte de acreditación (\cod{P6}). \\
+        \hline
+        Personas & Catalogadores, administrador de la plataforma, DSI y usuarios lectores. & Usuarios e invitados, personal de mesón (asistencia), personal de acreditación y DSI. \\
+        \hline
+        Tipo de sistema & Sistema de gestión documental, que además genera información de uso para la gestión. & Sistema de procesamiento de transacciones (registro de ingresos), cuyos datos alimentan los reportes de gestión. \\
+        \hline
+    \end{tabular}
+    \caption{Comparación de las propuestas según los componentes del sistema de información.}
+    \label{tab:comp-componentes}
+\end{table}
+
+Cada propuesta resuelve un tipo de problema distinto. La propuesta 1 trata el almacenamiento y el control de un recurso: el material digitalizado está en un repositorio de propósito general, sin control de acceso ni datos de uso. La propuesta 2 trata la captura de transacciones: el ingreso se registra lento, de forma opcional y con un ítem ficticio, así que el dato sale mal desde el origen.
+
+\subsection{Impacto en procesos y almacenes}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{3.4cm}|p{5.4cm}|p{5.4cm}|}
+        \hline
+        \textbf{Elemento} & \textbf{Propuesta 1} & \textbf{Propuesta 2} \\
+        \hline
+        \cod{P1}. Catalogación & Se modifica: el material se publica en el repositorio y su enlace se registra en Horizon. & Sin cambios. \\
+        \hline
+        \cod{P2}. Circulación & Se modifica: el acceso al material digital requiere autenticación y queda registrado. & Se modifica: el ingreso a sala lo registra el usuario en el tótem. \\
+        \hline
+        \cod{P6}. Acreditación & Incorpora el uso de libros digitalizados, leído desde \cod{D5}. & Obtiene el uso en sala desde \cod{D8}, cruzado con \cod{D3}. \\
+        \hline
+        \cod{D1}. Catálogo e ítems & Se modifica (enlaces de los registros MARC). & Sin cambios. \\
+        \hline
+        \cod{D2}. Préstamos y transacciones & Sin cambios. & Se modifica: deja de recibir el préstamo de la silla. \\
+        \hline
+        \cod{D3}. Usuarios y sanciones & Sin cambios. & Se consulta (solo lectura). \\
+        \hline
+        \cod{D5}. Libros digitalizados & Se reemplaza por el repositorio. & Sin cambios. \\
+        \hline
+        \cod{D8}. Registro de ingresos & No aplica. & Se crea. \\
+        \hline
+        Integración con Horizon & Indirecta: solo mediante el enlace en la ficha MARC. & Directa: lectura de la base de datos de usuarios. \\
+        \hline
+    \end{tabular}
+    \caption{Procesos y almacenes afectados por cada propuesta.}
+    \label{tab:comp-impacto}
+\end{table}
+
+Las dos propuestas coinciden en \cod{P6} (Acreditación). Hoy el reporte de acreditación tiene dos vacíos: no considera el uso del material digitalizado, porque el Drive no lo registra, y subestima el uso en sala, porque el registro de ingreso es opcional. La propuesta 1 cubre el primero y la propuesta 2 el segundo, así que se complementan: para que la información que reciben las carreras quede completa se necesitan ambas.
+
+\subsection{Comparación de factibilidad}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{2.4cm}|p{5.9cm}|p{5.9cm}|}
+        \hline
+        \textbf{Factibilidad} & \textbf{Propuesta 1} & \textbf{Propuesta 2} \\
+        \hline
+        Técnica & Requisitos de hardware bajos y guías de instalación disponibles. Requiere desarrollar en el fork la exportación agregada de estadísticas. La autenticación institucional depende de un proveedor OIDC. & Componentes de uso común y consulta a Horizon documentada por otras bibliotecas. Depende de confirmar el motor de base de datos y los campos de RUT y carrera. \\
+        \hline
+        Operativa & El flujo de digitalización se mantiene; solo cambia el destino de los archivos. Requiere capacitación breve y un administrador de la plataforma. & Cambio mínimo para el usuario, que sigue identificándose con su RUT. Elimina una tarea del mesón. Requiere difusión y acompañamiento inicial. \\
+        \hline
+        Económica & Sin costo de licencia. Costo en NAS, discos y horas de configuración, migración y desarrollo del fork. & Sin módulos adicionales de Horizon. Costo en el equipo del tótem y el desarrollo de la aplicación. Libera tiempo del personal del mesón. \\
+        \hline
+        Dependencia de la DSI & Alta: servidor, red, respaldos y autenticación. & Alta: red, tabla, usuario de base de datos y acceso al esquema de Horizon. \\
+        \hline
+    \end{tabular}
+    \caption{Comparación de la factibilidad de las propuestas.}
+    \label{tab:comp-factibilidad}
+\end{table}
+
+Como los costos de ambas aún deben cotizarse, la comparación económica es cualitativa. Ninguna paga licencias: la propuesta 1 usa software de código abierto y la propuesta 2 evita adquirir los módulos SIP2 o Web Services de Horizon.
