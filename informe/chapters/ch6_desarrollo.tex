@@ -132,11 +132,11 @@ La propuesta agrega un flujo de datos de \cod{D5} a \cod{P6} con las estadístic
 
 \paragraph{Factibilidad operativa.} La digitalización se sigue haciendo igual; solo cambia el lugar donde se guardan los archivos. La plataforma requiere una capacitación breve del personal que publica el material y de quien administra los usuarios. La operación del servidor debe acordarse con la DSI.
 
-\paragraph{Factibilidad económica.} El software no tiene costo de licencia: no existen versiones de pago ni límites de usuarios. El costo está en el NAS, sus discos y las horas de configuración, migración y desarrollo del fork. Para estimarlo se usaron precios de lista de tiendas chilenas, revisados en diciembre de 2026, con IVA incluido y el dólar a \$1.000 \cite{bcentral_dolar,redimin_dolar}.
+\paragraph{Factibilidad económica.} El software no tiene costo de licencia: no existen versiones de pago ni límites de usuarios. El costo está en el NAS, sus discos y las horas de trabajo de instalación, desarrollo del fork y migración. Para estimarlo se usaron precios de lista de tiendas chilenas, revisados en diciembre de 2026, con IVA incluido y el dólar a \$1.000 \cite{bcentral_dolar}.
 
-El Synology DS923+ no aparece en tiendas chilenas, así que su precio se calculó a partir de los 599 dólares que cuesta sin discos \cite{storagereview_ds923}. Como referencia, en Chile un modelo de cuatro bahías de gama menor cuesta \$539.000 \cite{n1g_synology}. A esto se suman cuatro discos IronWolf Pro de 8~TB en RAID~5 \cite{paris_ironwolf}, un disco externo de 8~TB para el respaldo \cite{lider_d10} y una UPS de 1500~VA \cite{paris_ups}.
+El Synology DS923+ no aparece en tiendas chilenas, así que su precio se calculó a partir de los 599 dólares que cuesta sin discos \cite{storagereview_ds923}. A esto se suman cuatro discos IronWolf Pro de 8~TB en RAID~5 \cite{paris_ironwolf}, un disco externo de 8~TB para el respaldo \cite{lider_d10} y una UPS de 1500~VA \cite{paris_ups}.
 
-Para la mano de obra se calculó cuánto cuesta una hora de cada rol: el sueldo bruto mensual de mercado, más cerca de un 7\,\% de cotizaciones que paga el empleador \cite{chileatiende_empleador,previsional_reforma}, dividido por 180 horas al mes. Se tomaron sueldos de \$1.500.000 para un desarrollador \cite{chiletrabajos_fullstack,chiletrabajos_senior,portalinnova_salarios}, \$2.000.000 para un administrador de sistemas \cite{redimin_informatico,paylab_sysadmin} y \$900.000 para un técnico de biblioteca \cite{indeed_biblioteca,wageindicator_biblioteca}. Con eso, la hora del desarrollador cuesta \$8.900, la del administrador \$11.900 y la del técnico \$5.400. El trabajo se estimó en 52 horas de administración, 136 de desarrollo y 116 de técnico. Estas últimas son para migrar unos 1.000 títulos, lo que da cerca de \$630 por título. La DSI y la Biblioteca ya tienen contratado a ese personal, así que sus horas no son un gasto nuevo, pero sí tiempo que dejan de dedicar a otras tareas.
+La implementación se realizaría con la supervisión de la DSI. El trabajo se estimó en unas 304 horas: instalación y configuración del servidor, desarrollo del fork, pruebas, capacitación y la migración de unos 1.000 títulos desde el Drive. La participación de la DSI y del personal de la Biblioteca forma parte de sus funciones habituales, por lo que no se considera un gasto adicional.
 
 \begin{table}[H]
     \centering
@@ -149,19 +149,19 @@ Para la mano de obra se calculó cuánto cuesta una hora de cada rol: el sueldo 
         Disco externo de respaldo de 8~TB & 629.990 \\
         UPS 1500~VA & 136.990 \\
         \hline
-        Mano de obra (304 horas) & 2.455.600 \\
-        Contingencia (10\,\%) & 541.554 \\
+        Mano de obra (304 horas) & 1.216.000 \\
+        Contingencia (10\,\%) & 417.594 \\
         \hline
-        \textbf{Inversión inicial} & \textbf{5.957.094} \\
+        \textbf{Inversión inicial} & \textbf{4.593.534} \\
         \hline
-        \textbf{Costo anual de operación} & \textbf{1.123.842} \\
+        \textbf{Costo anual de operación} & \textbf{339.042} \\
         \hline
     \end{tabular}
     \caption{Estimación de costos de la propuesta 1.}
     \label{tab:costos-p1}
 \end{table}
 
-El costo anual considera la energía del NAS, que consume unos 35~W \cite{synology_ds923_ficha}, con la electricidad a \$140,41 por kWh \cite{cne_edelmag}. También incluye cuatro horas de administración al mes, 24 horas al año para mantener el fork y una reserva para cambiar los discos a los cinco años. El costo de los discos y de la migración va a cambiar según cuánto material haya realmente en el Drive.
+El costo anual considera la energía del NAS, que consume unos 35~W \cite{synology_ds923_ficha}, con la electricidad a \$140,41 por kWh \cite{cne_edelmag}, y una reserva para cambiar los discos a los cinco años. La administración del servidor y la actualización del fork quedarían a cargo de la DSI dentro de sus funciones habituales. El costo de los discos y de la migración va a cambiar según cuánto material haya realmente en el Drive.
 
 \subsection{Beneficios}
 
@@ -352,7 +352,7 @@ En el BPMN, la tarea ``Registrar ingreso'' se traslada del carril del personal d
 
 \paragraph{Factibilidad económica.} El costo se concentra en la adquisición del equipo (estructura, pantalla táctil, computador y lector de código de barras) y en el desarrollo de la aplicación, que puede realizarse con herramientas de uso libre. Al trabajar sobre la base de datos existente, no se requiere adquirir módulos adicionales de Horizon. El costo se estimó igual que en la propuesta 1, con precios de lista en Chile e IVA incluido.
 
-El equipo considerado es el tótem ECG-H31, con pantalla táctil y un computador Intel Core i3 integrado, que cuesta \$1.099.990 más IVA \cite{ecgroup_totem}. Otros proveedores chilenos venden equipos parecidos a entre \$1.380.651 y \$1.490.000 \cite{costatech_totem,visualcore_totem}. El lector de código de barras USB cuesta \$11.990 \cite{falabella_lector}. El administrador de sistemas necesitaría 24 horas para la tabla, el usuario de base de datos, la red y el modo quiosco. El desarrollo de la aplicación, las consultas de estadísticas y el piloto suman 116 horas, y un técnico dedicaría 20 horas a acompañar a los usuarios durante las primeras semanas.
+El equipo considerado es el tótem ECG-H31, con pantalla táctil y un computador Intel Core i3 integrado, que cuesta \$1.099.990 más IVA \cite{ecgroup_totem}. El lector de código de barras USB cuesta \$11.990 \cite{falabella_lector}. Como en la propuesta 1, el trabajo se realizaría con la supervisión de la DSI, y se estimó en unas 160 horas: levantamiento del esquema de Horizon, creación de la tabla de ingresos y del usuario de base de datos, configuración del modo quiosco, desarrollo de la aplicación y de las consultas de estadísticas, piloto y acompañamiento a los usuarios durante las primeras semanas.
 
 \begin{table}[H]
     \centering
@@ -363,21 +363,21 @@ El equipo considerado es el tótem ECG-H31, con pantalla táctil y un computador
         Tótem con pantalla táctil y PC integrado & 1.308.988 \\
         Lector de código de barras USB & 11.990 \\
         \hline
-        Mano de obra (160 horas) & 1.426.000 \\
-        Contingencia (10\,\%) & 274.698 \\
+        Mano de obra (160 horas) & 640.000 \\
+        Contingencia (10\,\%) & 196.098 \\
         \hline
-        \textbf{Inversión inicial} & \textbf{3.021.676} \\
+        \textbf{Inversión inicial} & \textbf{2.157.076} \\
         \hline
-        \textbf{Costo anual de operación} & \textbf{722.525} \\
+        \textbf{Costo anual de operación} & \textbf{294.525} \\
         \hline
     \end{tabular}
     \caption{Estimación de costos de la propuesta 2.}
     \label{tab:costos-p2}
 \end{table}
 
-El costo anual considera la energía del equipo, dos horas de administración al mes, 16 horas al año para mantener la aplicación y una reserva para reponer el equipo a los cinco años. Se supone que la entrada de la Biblioteca ya tiene un punto de red.
+El costo anual considera la energía del equipo y una reserva para reponerlo a los cinco años. La administración del equipo y los ajustes a la aplicación quedarían a cargo de la DSI dentro de sus funciones habituales. Se supone que la entrada de la Biblioteca ya tiene un punto de red.
 
-A cambio, el mesón deja de registrar ingresos. Con 300 visitas diarias, 20 segundos por registro y 220 días hábiles, se liberarían unas 367 horas de técnico al año, cerca de \$1.980.000. Esas tres cifras son supuestos, y habrá que reemplazarlas por las que se midan en el levantamiento técnico.
+A cambio, el mesón deja de registrar ingresos. Con 300 visitas diarias, 20 segundos por registro y 220 días hábiles, se liberarían unas 367 horas de trabajo del personal al año. Esas tres cifras son supuestos, y habrá que reemplazarlas por las que se midan en el levantamiento técnico.
 
 \subsection{Beneficios}
 
@@ -501,7 +501,7 @@ Las dos propuestas coinciden en \cod{P6} (Acreditación). Hoy el reporte de acre
         \hline
         Operativa & El flujo de digitalización se mantiene; solo cambia el destino de los archivos. Requiere capacitación breve y un administrador de la plataforma. & Cambio mínimo para el usuario, que sigue identificándose con su RUT. Elimina una tarea del mesón. Requiere difusión y acompañamiento inicial. \\
         \hline
-        Económica & Sin costo de licencia. Inversión inicial estimada en \$5.957.094 (NAS, discos, respaldo y 304 horas de trabajo) y \$1.123.842 al año de operación. & Sin módulos adicionales de Horizon. Inversión inicial estimada en \$3.021.676 (tótem, lector y 160 horas de trabajo) y \$722.525 al año. Libera tiempo del personal del mesón. \\
+        Económica & Sin costo de licencia. Inversión inicial estimada en \$4.593.534 (NAS, discos, respaldo y 304 horas de trabajo) y \$339.042 al año de operación. & Sin módulos adicionales de Horizon. Inversión inicial estimada en \$2.157.076 (tótem, lector y 160 horas de trabajo) y \$294.525 al año. Libera tiempo del personal del mesón. \\
         \hline
         Dependencia de la DSI & Alta: servidor, red, respaldos y autenticación. & Alta: red, tabla, usuario de base de datos y acceso al esquema de Horizon. \\
         \hline
@@ -510,4 +510,4 @@ Las dos propuestas coinciden en \cod{P6} (Acreditación). Hoy el reporte de acre
     \label{tab:comp-factibilidad}
 \end{table}
 
-Ninguna paga licencias: la propuesta 1 usa software de código abierto y la propuesta 2 evita comprar los módulos SIP2 o Web Services de Horizon. La propuesta 2 cuesta cerca de la mitad que la 1, tanto en la inversión inicial como en la operación anual. En las dos, alrededor de la mitad de la inversión son horas de trabajo, calculadas como si las hiciera personal interno. Si el desarrollo se contratara afuera, a unos 22 dólares la hora \cite{freelancermap_chile}, la inversión inicial subiría a cerca de \$7.900.000 en la propuesta 1 y a \$4.700.000 en la propuesta 2. Todos estos montos salen de precios de lista y hay que confirmarlos con cotizaciones formales.
+Ninguna paga licencias: la propuesta 1 usa software de código abierto y la propuesta 2 evita comprar los módulos SIP2 o Web Services de Horizon. La propuesta 2 cuesta cerca de la mitad que la 1 en inversión inicial. En las dos, la mayor parte de la inversión es equipamiento, y la operación posterior queda en manos de la DSI. Todos estos montos salen de precios de lista y hay que confirmarlos con cotizaciones formales.
