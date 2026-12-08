@@ -1,10 +1,20 @@
 \chapter{Desarrollo de propuestas técnicas}
 
+Las dos propuestas de este capítulo son bosquejos de solución, hechos en la etapa de análisis previo para mostrar cómo podrían abordarse las oportunidades de mejora detectadas. Las tecnologías, requerimientos, costos, plazos y planes de implementación que aparecen son referenciales. Si se decide continuar con alguna propuesta, habrá que revisarlos con la Biblioteca y la DSI durante el diseño y el desarrollo.
 
 \section{Propuesta 1: Repositorio digital institucional para libros digitalizados}
 
+Esta propuesta es un bosquejo. La plataforma elegida, los costos y el plan de implementación son estimaciones preliminares.
+
 \subsection{Problema y diagnóstico}
 La Biblioteca Central digitaliza libros físicos priorizando la bibliografía básica y complementaria de las carreras con estudiantes en situación de discapacidad. Los archivos resultantes, junto con tesis, mapas y fotografías digitales, se almacenan actualmente en un Drive (\cod{D5}). Para cada libro digitalizado se crea en Horizon un registro MARC sin existencia física, desde el cual se enlaza el archivo.
+
+La falencia aparece en dos de los diagramas BPMN:
+
+\begin{itemize}
+    \item \textbf{\cod{P2} Circulación} (Figura~\ref{fig:bpmn-circulacion}), en el flujo de búsqueda en la página web: cuando el ítem es un libro escaneado, el usuario es redirigido al Drive de libros digitalizados (\cod{D5}), que no registra estadísticas de uso.
+    \item \textbf{\cod{P6} Acreditación} (Figura~\ref{fig:bpmn-acreditacion}): Bibliotecología extrae desde Horizon los préstamos y la existencia de ítems para cruzarlos con la bibliografía del programa, pero no es posible incluir en el reporte estadísticas de uso de los libros digitalizados, porque el Drive no las registra.
+\end{itemize}
 
 La situación actual presenta estos problemas:
 
@@ -17,14 +27,14 @@ La situación actual presenta estos problemas:
 
 \subsection{Objetivos}
 
-\paragraph{Objetivo general.} Implementar un repositorio digital institucional para los libros digitalizados de la Biblioteca Central, alojado en infraestructura propia, que permita gestionar, consultar y medir el uso de este material.
+\paragraph{Objetivo general.} Bosquejar un repositorio digital para los libros digitalizados de la Biblioteca Central, alojado en infraestructura de la Universidad, donde el material pueda consultarse y su uso pueda medirse.
 
 \paragraph{Objetivos específicos.}
 \begin{enumerate}
-    \item Migrar los archivos del Drive de libros digitalizados a un servidor NAS administrado por la Universidad.
-    \item Implementar sobre ese servidor la plataforma de biblioteca digital BookOrbit, configurada al idioma y a las necesidades de la Biblioteca.
-    \item Restringir el acceso al material a usuarios autenticados de la comunidad universitaria.
-    \item Generar estadísticas de uso de los libros digitalizados que puedan incorporarse a los reportes de acreditación.
+    \item Plantear el traslado de los archivos del Drive de libros digitalizados a un servidor NAS administrado por la Universidad.
+    \item Identificar una plataforma de biblioteca digital para ese servidor, como BookOrbit, y lo que habría que adaptar para la Biblioteca.
+    \item Describir cómo limitar el acceso al material a usuarios autenticados de la Universidad.
+    \item Mostrar de dónde saldrían las estadísticas de uso de los libros digitalizados para los reportes de acreditación.
 \end{enumerate}
 
 \subsection{Alcance}
@@ -212,8 +222,10 @@ El costo anual considera la energía del NAS, que consume unos 35~W \cite{synolo
 
 \section{Propuesta 2: Tótem de autoatención para el registro de ingreso a la Biblioteca Central UMAG}
 
+Esta propuesta también es un bosquejo: el equipo, la aplicación y los costos que se describen son preliminares.
+
 \subsection{Problema y diagnóstico}
-Hoy el ingreso de los usuarios a la sala de la Biblioteca Central se registra en el mesón de circulación (\cod{P2}). El funcionario solicita el RUT del usuario y lo registra en Horizon como el préstamo y la devolución inmediata de un ``puesto de estudio'' (una silla). Este registro queda en el almacén de préstamos y transacciones (\cod{D2}) y es la fuente de las estadísticas de uso de la biblioteca que solicitan los jefes de carrera para los reportes de acreditación (\cod{P6}).
+Hoy el ingreso de los usuarios a la sala de la Biblioteca Central se registra en el mesón de circulación, como muestra el flujo de ingreso del proceso BPMN \cod{P2} Circulación (Figura~\ref{fig:bpmn-circulacion}). El funcionario solicita el RUT del usuario y lo registra en Horizon como el préstamo y la devolución inmediata de un ``puesto de estudio'' (una silla). Este registro queda en el almacén de préstamos y transacciones (\cod{D2}) y es la fuente de las estadísticas de uso en sala que se incluyen en los reportes del proceso BPMN \cod{P6} Acreditación (Figura~\ref{fig:bpmn-acreditacion}), solicitados por los jefes de carrera.
 
 Este procedimiento tiene varios problemas:
 
@@ -226,15 +238,15 @@ Este procedimiento tiene varios problemas:
 
 \subsection{Objetivos}
 
-\paragraph{Objetivo general.} Implementar un tótem de autoatención en la entrada de la Biblioteca Central que permita a los usuarios registrar su ingreso a la sala por sí mismos, y que guarde esos ingresos en la base de datos de Horizon.
+\paragraph{Objetivo general.} Bosquejar un tótem de autoatención para la entrada de la Biblioteca Central, donde los usuarios registren su ingreso a la sala por sí mismos y los ingresos queden guardados en la base de datos de Horizon.
 
 \paragraph{Objetivos específicos.}
 \begin{enumerate}
-    \item Reducir el tiempo de registro de ingreso por usuario y eliminar las filas en el mesón de atención por este motivo.
-    \item Aumentar la proporción de visitas registradas, de modo que las estadísticas de uso en sala reflejen el uso real.
-    \item Liberar al personal del mesón de la tarea de registrar ingresos.
-    \item Registrar los ingresos como un dato propio, separado de las transacciones de circulación, pero vinculado a los usuarios de Horizon.
-    \item Facilitar la obtención de estadísticas de uso de la biblioteca por período, tipo de usuario y carrera para los reportes de acreditación.
+    \item Plantear un registro de ingreso más rápido, que ayude a reducir las filas en el mesón de atención.
+    \item Proponer una forma de registrar una mayor parte de las visitas a la sala.
+    \item Quitar al personal del mesón parte del trabajo de registrar ingresos.
+    \item Describir cómo guardar los ingresos como un dato propio, separado de las transacciones de circulación y vinculado a los usuarios de Horizon.
+    \item Facilitar las estadísticas de uso por período, tipo de usuario y carrera que piden los reportes de acreditación.
 \end{enumerate}
 
 \subsection{Alcance}
